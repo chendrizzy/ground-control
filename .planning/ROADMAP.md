@@ -1,0 +1,135 @@
+# Roadmap: Ground Control
+
+## Overview
+
+Ground Control delivers autonomous multi-platform development orchestration in 6 phases following a foundation-up dependency chain. Phase 1 builds the bash infrastructure (supervisor, sync, human detection). Phase 2 adds the intelligence layer (team lead, teammates, skills, bootstrap). Phase 3 completes multi-device coordination (lock protocol, cross-audit) — this is the **dogfooding checkpoint** where Ground Control can manage its own remaining development. Phase 4 (knowledge vault) can partially parallelize with Phase 3 since it only depends on Phase 2. Phase 5 adds the feedback/issue pipeline. Phase 6 packages everything into the `gc` CLI.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Supervisor & Human Detection** - Bash infrastructure: process lifecycle, git sync, health monitoring, human activity state machine
+- [ ] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills
+- [ ] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT**
+- [ ] **Phase 4: Knowledge Vault** - Self-optimizing knowledge system: vault structure, researcher implementation, Obsidian integration
+- [ ] **Phase 5: Feedback & Issue Resolution** - Production pipeline: feedback SDK, crash reports, autonomous triage, priority routing
+- [ ] **Phase 6: CLI & Packaging** - Scaffolding tool: `gc init`, auto-detection, GitHub setup, configuration generation
+
+## Phase Details
+
+### Phase 1: Supervisor & Human Detection
+**Goal**: A running supervisor that safely manages Claude Code sessions, syncs via git, detects human activity, and self-heals from infrastructure failures
+**Depends on**: Nothing (first phase)
+**Requirements**: SUPV-01, SUPV-02, SUPV-03, SUPV-04, SUPV-05, SUPV-06, SUPV-07, SUPV-08, SUPV-09, SUPV-10, SUPV-11, SUPV-12, HUMN-01, HUMN-02, HUMN-03, HUMN-04, HUMN-05, HUMN-06, HUMN-07, HUMN-08, HUMN-09
+**Success Criteria** (what must be TRUE):
+  1. Supervisor starts a Claude Code session in tmux, detects when it dies, and restarts it automatically
+  2. Supervisor performs git fetch/pull at each cycle, delegates merge conflicts to a short Claude Code session, and retries failed pushes up to 3 times
+  3. Placing a `.human-active` lock file (or making uncommitted changes, or running an interactive Claude Code session) causes the supervisor to pause development within one cycle
+  4. Human activity state machine transitions correctly through AUTONOMOUS → HUMAN ACTIVE → COOLDOWN → AUTONOMOUS, with `gc resume` skipping cooldown
+  5. Health monitor kills stuck sessions (no commits for 30 min), detects low disk space, recovers from sleep/wake, backs off on rate limits, and cleans stale git locks
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+- [ ] 01-03: TBD
+
+### Phase 2: Team Lead & Agent Spawning
+**Goal**: An intelligence layer where a team lead reads project state, spawns specialized teammates (Developer, Auditor, Researcher), manages device bootstrap, and provides user-facing skills
+**Depends on**: Phase 1
+**Requirements**: LEAD-01, LEAD-02, LEAD-03, LEAD-04, LEAD-05, LEAD-06, LEAD-07, LEAD-08, LEAD-09, LEAD-10, LEAD-11, LEAD-12, BOOT-01, BOOT-02, BOOT-03, BOOT-04, BOOT-05, BOOT-06, BOOT-07, BOOT-08, SKIL-01, SKIL-02, SKIL-03, SKIL-04, SKIL-05, SKIL-06
+**Success Criteria** (what must be TRUE):
+  1. Team lead reads STATE.md/ROADMAP.md, executes exactly one phase per session, writes a HANDOFF.md for the next session, and exits cleanly
+  2. Developer teammate executes GSD phases with platform-scoped work; Auditor teammate reviews other platform's changes and creates GitHub Issues; Researcher teammate manages the knowledge vault
+  3. Device manifest protocol detects Solo/Pending Partner/Collaborative modes and transitions automatically when a new device manifest appears via git sync
+  4. `/gc:status`, `/gc:pause`, `/gc:resume`, `/gc:triage`, `/gc:audit`, and `/gc:vault-health` skills work correctly from the user's CLI
+  5. Session generates a human-readable activity log summarizing what the team lead and teammates accomplished
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+- [ ] 02-03: TBD
+
+### Phase 3: Lock Protocol & Cross-Audit
+**Goal**: Safe multi-device collaboration where shared code is protected by a lock protocol and cross-platform auditing catches platform-specific issues
+**Depends on**: Phase 2
+**Requirements**: LOCK-01, LOCK-02, LOCK-03, LOCK-04, LOCK-05, LOCK-06, LOCK-07, LOCK-08, LOCK-09
+**Success Criteria** (what must be TRUE):
+  1. A device acquires the shared code lock before modifying files outside its platform directory, and the lock is visible to the other device via git
+  2. Lock respects priority hierarchy (human > this device > other device > open), auto-expires stale locks (TTL + no-commit timeout), and is disabled in Solo mode
+  3. Lock module is parameterized by platform — swapping the platform label produces identical behavior (symmetry guarantee verified by test)
+  4. Auditor teammate on one platform reviews the other platform's recent changes and creates well-labeled GitHub Issues for problems found
+**Plans**: TBD
+
+> **DOGFOODING CHECKPOINT**: After Phase 3, Ground Control can manage its own Phase 4–6 development. This is a natural human review gate before transitioning to self-managed build.
+
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+
+### Phase 4: Knowledge Vault
+**Goal**: A self-optimizing knowledge system where the Researcher teammate captures patterns, manages lifecycle, and maintains vault health with optional Obsidian integration
+**Depends on**: Phase 2 (can partially parallelize with Phase 3 — no lock dependency)
+**Requirements**: VAULT-01, VAULT-02, VAULT-03, VAULT-04, VAULT-05, VAULT-06, VAULT-07, VAULT-08, VAULT-09
+**Success Criteria** (what must be TRUE):
+  1. `.knowledge/` directory exists with patterns/, hypotheses/, decisions/, retrospectives/, experiments/, and _meta/ subdirectories, each containing YAML-frontmatter markdown entries
+  2. Researcher teammate creates new patterns from audit findings and dev commits, flags stale entries (30+ days), and archives entries that remain flagged for 90 days
+  3. Vault uses Obsidian-compatible wikilinks, auto-generates `_meta/index.md`, and tracks health metrics in `_meta/health.md`
+  4. Researcher suggests subdirectory restructure when 5+ entries share a tag (structural evolution)
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+
+### Phase 5: Feedback & Issue Resolution
+**Goal**: A complete feedback-to-fix pipeline: users report issues (GitHub, in-app widget, crash reports), the system triages and prioritizes autonomously, and resolves through a structured flow
+**Depends on**: Phase 3
+**Requirements**: FEED-01, FEED-02, FEED-03, FEED-04, FEED-05, FEED-06, FEED-07, FEED-08, FEED-09, FEED-10
+**Success Criteria** (what must be TRUE):
+  1. GitHub Issue templates produce structured bug reports; new issues are auto-triaged with severity (P0–P3), platform, and component labels, and receive an acknowledgment comment
+  2. P0 issues interrupt development in the next cycle; P1 issues are queued ahead of feature work within 3 cycles
+  3. Feedback SDK (`@ground-control/feedback`) renders a widget that inherits the host app's design system via CSS custom properties, with fallback to computed styles and a headless mode
+  4. Crash report handler captures stack trace + context and auto-creates a GitHub Issue
+  5. Resolution flow completes the full cycle: reproduce → diagnose → fix → test → close → learn (pattern captured in vault)
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+- [ ] 05-03: TBD
+
+### Phase 6: CLI & Packaging
+**Goal**: A single `gc init` command scaffolds everything Ground Control needs into any repository, with auto-detection and sensible defaults
+**Depends on**: Phase 1, Phase 2, Phase 3, Phase 4, Phase 5 (all above)
+**Requirements**: CLI-01, CLI-02, CLI-03, CLI-04, CLI-05, CLI-06, CLI-07, CLI-08
+**Success Criteria** (what must be TRUE):
+  1. `gc init` scaffolds `.ground-control/`, `.github/`, `.knowledge/`, and config files into a fresh repository with one command
+  2. Auto-detects platform (OS), main branch (git), and Obsidian vault location (priority list with fallback prompt)
+  3. Creates Obsidian symlink, sets up GitHub labels (platform:*, audit, severity:P0–P3), and generates `gc.config.json` with sensible defaults
+  4. GitHub Actions CI template and PR template are generated for platform-aware validation
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if desired).
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Supervisor & Human Detection | 0/3 | Not started | - |
+| 2. Team Lead & Agent Spawning | 0/3 | Not started | - |
+| 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
+| 4. Knowledge Vault | 0/2 | Not started | - |
+| 5. Feedback & Issue Resolution | 0/3 | Not started | - |
+| 6. CLI & Packaging | 0/2 | Not started | - |

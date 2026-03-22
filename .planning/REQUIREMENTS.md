@@ -166,13 +166,101 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *(populated by roadmapper)* | | |
+| SUPV-01 | Phase 1 | Pending |
+| SUPV-02 | Phase 1 | Pending |
+| SUPV-03 | Phase 1 | Pending |
+| SUPV-04 | Phase 1 | Pending |
+| SUPV-05 | Phase 1 | Pending |
+| SUPV-06 | Phase 1 | Pending |
+| SUPV-07 | Phase 1 | Pending |
+| SUPV-08 | Phase 1 | Pending |
+| SUPV-09 | Phase 1 | Pending |
+| SUPV-10 | Phase 1 | Pending |
+| SUPV-11 | Phase 1 | Pending |
+| SUPV-12 | Phase 1 | Pending |
+| HUMN-01 | Phase 1 | Pending |
+| HUMN-02 | Phase 1 | Pending |
+| HUMN-03 | Phase 1 | Pending |
+| HUMN-04 | Phase 1 | Pending |
+| HUMN-05 | Phase 1 | Pending |
+| HUMN-06 | Phase 1 | Pending |
+| HUMN-07 | Phase 1 | Pending |
+| HUMN-08 | Phase 1 | Pending |
+| HUMN-09 | Phase 1 | Pending |
+| LEAD-01 | Phase 2 | Pending |
+| LEAD-02 | Phase 2 | Pending |
+| LEAD-03 | Phase 2 | Pending |
+| LEAD-04 | Phase 2 | Pending |
+| LEAD-05 | Phase 2 | Pending |
+| LEAD-06 | Phase 2 | Pending |
+| LEAD-07 | Phase 2 | Pending |
+| LEAD-08 | Phase 2 | Pending |
+| LEAD-09 | Phase 2 | Pending |
+| LEAD-10 | Phase 2 | Pending |
+| LEAD-11 | Phase 2 | Pending |
+| LEAD-12 | Phase 2 | Pending |
+| BOOT-01 | Phase 2 | Pending |
+| BOOT-02 | Phase 2 | Pending |
+| BOOT-03 | Phase 2 | Pending |
+| BOOT-04 | Phase 2 | Pending |
+| BOOT-05 | Phase 2 | Pending |
+| BOOT-06 | Phase 2 | Pending |
+| BOOT-07 | Phase 2 | Pending |
+| BOOT-08 | Phase 2 | Pending |
+| SKIL-01 | Phase 2 | Pending |
+| SKIL-02 | Phase 2 | Pending |
+| SKIL-03 | Phase 2 | Pending |
+| SKIL-04 | Phase 2 | Pending |
+| SKIL-05 | Phase 2 | Pending |
+| SKIL-06 | Phase 2 | Pending |
+| LOCK-01 | Phase 3 | Pending |
+| LOCK-02 | Phase 3 | Pending |
+| LOCK-03 | Phase 3 | Pending |
+| LOCK-04 | Phase 3 | Pending |
+| LOCK-05 | Phase 3 | Pending |
+| LOCK-06 | Phase 3 | Pending |
+| LOCK-07 | Phase 3 | Pending |
+| LOCK-08 | Phase 3 | Pending |
+| LOCK-09 | Phase 3 | Pending |
+| VAULT-01 | Phase 4 | Pending |
+| VAULT-02 | Phase 4 | Pending |
+| VAULT-03 | Phase 4 | Pending |
+| VAULT-04 | Phase 4 | Pending |
+| VAULT-05 | Phase 4 | Pending |
+| VAULT-06 | Phase 4 | Pending |
+| VAULT-07 | Phase 4 | Pending |
+| VAULT-08 | Phase 4 | Pending |
+| VAULT-09 | Phase 4 | Pending |
+| FEED-01 | Phase 5 | Pending |
+| FEED-02 | Phase 5 | Pending |
+| FEED-03 | Phase 5 | Pending |
+| FEED-04 | Phase 5 | Pending |
+| FEED-05 | Phase 5 | Pending |
+| FEED-06 | Phase 5 | Pending |
+| FEED-07 | Phase 5 | Pending |
+| FEED-08 | Phase 5 | Pending |
+| FEED-09 | Phase 5 | Pending |
+| FEED-10 | Phase 5 | Pending |
+| CLI-01 | Phase 6 | Pending |
+| CLI-02 | Phase 6 | Pending |
+| CLI-03 | Phase 6 | Pending |
+| CLI-04 | Phase 6 | Pending |
+| CLI-05 | Phase 6 | Pending |
+| CLI-06 | Phase 6 | Pending |
+| CLI-07 | Phase 6 | Pending |
+| CLI-08 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 62 total
-- Mapped to phases: 0
-- Unmapped: 62
+- v1 requirements: 83 total (corrected from original 62 count)
+- Mapped to phases: 83
+- Unmapped: 0
+- Phase 1: 21 requirements (SUPV-01–12, HUMN-01–09)
+- Phase 2: 26 requirements (LEAD-01–12, BOOT-01–08, SKIL-01–06)
+- Phase 3: 9 requirements (LOCK-01–09)
+- Phase 4: 9 requirements (VAULT-01–09)
+- Phase 5: 10 requirements (FEED-01–10)
+- Phase 6: 8 requirements (CLI-01–08)
 
 ---
 *Requirements defined: 2026-03-22*
-*Last updated: 2026-03-22 after initial definition*
+*Last updated: 2026-03-22 after roadmap creation — traceability populated*
