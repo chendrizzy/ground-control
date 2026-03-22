@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Integration test runner
+# Finds and runs all *.test.sh in tests/integration/
+# Tracks pass/fail count, exits 1 if any fail.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PASS=0
+FAIL=0
+
+echo "=== Integration Test Runner ==="
+echo ""
+
+# Find and run all test scripts
+shopt -s nullglob
+TEST_FILES=("$SCRIPT_DIR"/*.test.sh)
+shopt -u nullglob
+
+if [ ${#TEST_FILES[@]} -eq 0 ]; then
+  echo "No integration test files found."
+  echo "Integration test runner ready"
+  exit 0
+fi
+
+for test_file in "${TEST_FILES[@]}"; do
+  test_name="$(basename "$test_file")"
+  echo "--- Running: $test_name ---"
+
+  if bash "$test_file"; then
+    echo "PASS: $test_name"
+    PASS=$((PASS + 1))
+  else
+    echo "FAIL: $test_name"
+    FAIL=$((FAIL + 1))
+  fi
+
+  echo ""
+done
+
+echo "=== Results: $PASS passed, $FAIL failed ==="
+
+if [ "$FAIL" -gt 0 ]; then
+  exit 1
+fi
+
+exit 0

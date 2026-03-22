@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { execFileSync } from "node:child_process";
+import { execSync } from "node:child_process";
 import { resolve } from "node:path";
 import {
   SupervisorSchema,
@@ -95,13 +95,13 @@ describe("gc-config CLI", () => {
   );
 
   it("outputs KEY=VALUE lines for supervisor section including POLL_INTERVAL_SECONDS=120", () => {
-    const stdout = execFileSync("npx", ["tsx", gcConfigPath, "get", "supervisor"], {
-      cwd: repoRoot,
-      encoding: "utf-8",
-      timeout: 15000,
-    });
+    // Use shell:true for cross-platform npx resolution (npx is a .cmd on Windows)
+    const stdout = execSync(
+      `npx tsx "${gcConfigPath}" get supervisor`,
+      { cwd: repoRoot, encoding: "utf-8", timeout: 15000 },
+    );
 
-    const lines = stdout.trim().split("\n");
+    const lines = stdout.trim().split(/\r?\n/);
 
     // Each line should be KEY=VALUE format
     for (const line of lines) {
@@ -115,24 +115,22 @@ describe("gc-config CLI", () => {
   });
 
   it("outputs KEY=VALUE lines for human_detection section", () => {
-    const stdout = execFileSync("npx", ["tsx", gcConfigPath, "get", "human_detection"], {
-      cwd: repoRoot,
-      encoding: "utf-8",
-      timeout: 15000,
-    });
+    const stdout = execSync(
+      `npx tsx "${gcConfigPath}" get human_detection`,
+      { cwd: repoRoot, encoding: "utf-8", timeout: 15000 },
+    );
 
-    const lines = stdout.trim().split("\n");
+    const lines = stdout.trim().split(/\r?\n/);
     expect(lines).toContain("LOCK_FILE_TTL_HOURS=4");
     expect(lines).toContain("COOLDOWN_SECONDS=300");
   });
 
   it("exits with error for unknown section", () => {
     expect(() =>
-      execFileSync("npx", ["tsx", gcConfigPath, "get", "nonexistent"], {
-        cwd: repoRoot,
-        encoding: "utf-8",
-        timeout: 15000,
-      })
+      execSync(
+        `npx tsx "${gcConfigPath}" get nonexistent`,
+        { cwd: repoRoot, encoding: "utf-8", timeout: 15000 },
+      )
     ).toThrow();
   });
 });

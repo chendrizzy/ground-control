@@ -5,3 +5,5 @@ dist/
 *.log
 .superpowers/
 .planning/phases/*/
+.ground-control/logs/
+.ground-control/human-state.json

@@ -1,0 +1,14 @@
+{
+  "session": {
+    "poll_interval_seconds": 120,
+    "health_timeout_minutes": 30,
+    "max_consecutive_failures": 3
+  },
+  "human_detection": {
+    "lock_file_ttl_hours": 4,
+    "cooldown_seconds": 300
+  },
+  "notifications": {
+    "enabled": true
+  }
+}
