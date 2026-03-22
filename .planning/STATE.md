@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-03-22T21:27:24.824Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-03-22T21:42:14.552Z"
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -49,6 +49,7 @@ Plan: 4 of 4
 | Phase 01 P01 | 9min | 2 tasks | 13 files |
 | Phase 01 P02 | 3min | 1 tasks | 2 files |
 | Phase 01 P03 | 5min | 1 tasks | 2 files |
+| Phase 01 P04 | 5min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ Recent decisions affecting current work:
 - [Phase 01]: do_sync orchestrates fetch+merge but does NOT call do_push -- supervisor decides when to push
 - [Phase 01]: resolve_conflicts uses claude -p --dangerously-skip-permissions --output-format json for headless conflict resolution
 - [Phase 01]: gc.config.json added to test .gitignore to prevent false git-dirty signals during integration tests
+- [Phase 01]: Supervisor sources all modules at startup, reloads config per cycle (D-06)
+- [Phase 01]: Post-session human recheck before push (D-16), short-poll for HUMAN_ACTIVE (D-21)
 
 ### Pending Todos
 
@@ -80,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T21:27:24.821Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-03-22T21:42:14.549Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None

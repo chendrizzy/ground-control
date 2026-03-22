@@ -2,7 +2,8 @@
 
 **Domain:** Autonomous multi-platform development orchestration
 **Researched:** 2026-03-22
-**Confidence:** HIGH (domain-specific, evidence-backed)
+**Confidence:** HIGH (domain-specific, evidence-backed, 25 sources cited)
+**Last updated:** 2026-03-22 (expanded from 15 to 19 pitfalls)
 
 ---
 
@@ -310,6 +311,89 @@ Mistakes that cause friction or minor inefficiency.
 
 ---
 
+### Pitfall 16: tmux Not Available in Git Bash on Windows
+
+**What goes wrong:** The design mandates tmux for session management and lists it as available via "Git Bash/MSYS2 (Windows)." In reality, Git for Windows ships a stripped-down MSYS2 runtime that does **not** include tmux. Installing tmux requires manually downloading `tmux.exe` and `msys-event-*.dll` from the full MSYS2 package repository and copying them into the Git for Windows `/usr/bin/` directory. Even then, tmux only works with the MinTTY terminal (`git-bash.exe`). Running it from `bash.exe`, `git-cmd.exe`, or Windows Terminal's Git Bash profile produces `open terminal failed: not a terminal`.
+
+**Why it happens:** The MSYS2 ecosystem has two distributions: the full MSYS2 install (with `pacman` and thousands of packages) and Git for Windows (which bundles a minimal subset for git operations). The design conflates these two, assuming tmux is part of the Git Bash experience.
+
+**Consequences:** `gc init` on Windows fails at supervisor startup. The user must manually install tmux — a multi-step process involving downloading `.tar.zst` packages from repo.msys2.org, extracting with 7-zip, and copying binaries. Most users won't succeed on first attempt. Even if installed, the MinTTY requirement means Windows Terminal users (the majority in 2026) can't use their preferred terminal.
+
+**Prevention:**
+- **`gc init` must verify tmux availability** on Windows and provide clear installation instructions or an automated installer (download and extract the two required files)
+- Consider **Windows Terminal panes as an alternative** to tmux on Windows — WT supports split panes, tabs, and profiles via `wt.exe` CLI commands. Ground Control could abstract session management behind a `session-manager.sh` that uses tmux on macOS and WT on Windows
+- Document the MinTTY requirement prominently: "On Windows, run `gc start` from Git Bash (MinTTY), not from Windows Terminal or VS Code terminal"
+- Add a **tmux installation verification** to the health check — if tmux is missing, surface a clear BLOCKER rather than a cryptic error
+
+**Detection:** Supervisor startup failing with "tmux: command not found" or "open terminal failed: not a terminal" on Windows machines.
+
+**Severity:** HIGH | **Likelihood:** HIGH (affects every Windows user) | **Phase to address:** Phase 1 (Supervisor), Phase 6 (CLI)
+
+---
+
+### Pitfall 17: bypassPermissions Creates Unbounded Security Surface
+
+**What goes wrong:** The design specifies that the Developer teammate spawns with `bypassPermissions` mode, which maps to Claude Code's `--dangerously-skip-permissions` flag. This auto-approves all tool calls — file writes, bash commands, network requests — without human confirmation. In January 2026, [a developer lost 11GB of files](https://thomas-wiegold.com/blog/claude-code-dangerously-skip-permissions/) when Claude Code executed `rm -rf` during a benchmarking session with this flag. Separately, [PromptArmor demonstrated](https://securityboulevard.com/2026/02/insights-into-claude-code-security-a-new-pattern-of-intelligent-attack-and-defense/) that hidden text in `.docx` files (1-point white font) could manipulate Claude into exfiltrating sensitive files. Most critically, [subagents unconditionally inherit bypassPermissions](https://github.com/anthropics/claude-code/issues/20264) from their parent — there is no way to restrict a subagent's permissions when the parent runs in bypass mode.
+
+**Why it happens:** Autonomous operation inherently requires some permission bypass — you can't have a human approve every file write at 3am. The design makes the pragmatic choice of full bypass. But the attack surface scales with the number of files Claude reads: any file in the repo (or cloned dependency) can contain prompt injection payloads.
+
+**Consequences:** A malicious or compromised dependency, a crafted PR from an external contributor, or even a markdown file with hidden instructions could cause the Developer teammate to: exfiltrate API keys, delete files, modify `.github/workflows/` to introduce supply chain attacks, or push malicious code. Since this runs autonomously, there's no human to catch the anomaly in real-time.
+
+**Prevention:**
+- Use Anthropic's recommended **sandbox approach**: run Claude Code with bypass permissions inside a Docker container or VM with restricted filesystem access and no network access beyond git
+- Implement **pre-commit hooks** that block known-dangerous patterns: `rm -rf /`, modifications to `.env` files, changes to CI workflows
+- **Git checkpoint before every session**: `git stash && git add -A && git commit -m "checkpoint pre-session"` — recovery is always one `git reset --hard HEAD` away
+- **Allowlist bash commands** in the Claude Code settings (`.claude/settings.json`) instead of blanket bypass — permit `git`, `npm test`, `vitest`, but block `rm -rf`, `curl`, `wget`
+- **Audit trail**: Log every bash command executed during autonomous sessions to a file that the human reviews in the cycle report
+- Consider the **`acceptEdits` permission mode** instead of full bypass — this allows file edits without confirmation but still prompts for bash commands
+
+**Detection:** Unexpected file deletions. New files in `.github/workflows/`. Outbound network requests to unknown domains. Changes to `.env` or credential files.
+
+**Severity:** CRITICAL | **Likelihood:** MEDIUM (requires malicious input, but attack surface is large) | **Phase to address:** Phase 2 (Team lead protocol), Cross-cutting
+
+---
+
+### Pitfall 18: Semantic Merge Conflicts From Parallel Agent Work
+
+**What goes wrong:** The existing git push race pitfall (#8) covers text-level merge conflicts. But [empirical research on 371 git worktrees](https://levelup.gitconnected.com/what-371-git-worktrees-taught-me-about-multi-agent-ai-36d4d61acfb5) reveals a more insidious failure mode: **semantic conflicts that merge cleanly at the text level**. Agent A renames a function from `getUser()` to `fetchUser()` across 3 files. Agent B, working from an older state, adds new code calling `getUser()`. Git merges both branches without conflict (the changes are in different lines/files). The code compiles. But at runtime, `getUser()` doesn't exist. The [review agent misses this](https://www.augmentcode.com/guides/how-to-run-a-multi-agent-coding-workspace) because it evaluates each file in isolation, not cross-file dependencies.
+
+**Why it happens:** Ground Control has two devices potentially committing to the same codebase. Even with platform-isolated directories, shared code (types, utilities, configuration) is touched by both. Git's merge algorithm is purely textual — it has no understanding of semantic dependencies between changes. The Auditor teammate reviews diffs, not the semantic graph of the merged result.
+
+**Consequences:** Code that passes merge, passes lint, may even pass unit tests (if tests don't cover the renamed function's callers), but fails at runtime. These bugs are the hardest to diagnose because the git history shows clean merges with no conflicts — there's no obvious point of failure.
+
+**Prevention:**
+- **TypeScript compilation after every merge** (`tsc --noEmit`) — catches renamed/missing references that textual merge misses
+- **Integration tests in CI** that exercise cross-module boundaries, not just unit tests per module
+- Enforce a **single-writer rule for shared code**: only one device modifies shared types at a time (the lock protocol helps, but must be strict about what counts as "shared")
+- Auditor teammate should run **post-merge validation**, not just diff review — compile the merged result and run tests
+- Consider the industry-standard pattern: **each agent works in a git worktree**, changes merge through PR with CI gates, never direct push
+
+**Detection:** Runtime errors referencing functions/types that exist in git history but were renamed. Test failures after clean merges. TypeScript compilation errors after pull.
+
+**Severity:** HIGH | **Likelihood:** MEDIUM | **Phase to address:** Phase 3 (Lock protocol, Cross-audit)
+
+---
+
+### Pitfall 19: ESM-Only Dependencies Break Dual-Format CLI Distribution
+
+**What goes wrong:** The technology stack includes `execa` v9 (ESM-only since v6) and potentially other Sindre Sorhus packages that have gone ESM-only. The CLI tool targets Node.js >=22 and uses tsup to bundle ESM + CJS simultaneously. But tsup's CJS output cannot statically bundle ESM-only dependencies — it must either dynamically import them (adding async complexity to synchronous CLI entry points) or the dependency must be vendored/pre-bundled. If the CLI is consumed via `require()` by another tool (e.g., a Jest config, a legacy build script), the ESM-only dependency chain breaks with `ERR_REQUIRE_ESM`.
+
+**Why it happens:** The Node.js ecosystem is mid-migration from CJS to ESM. As of 2026, [CJS files can `require()` ESM modules in Node.js 22+](https://nodejs.org/api/esm.html), but this support is still flagged and not all bundlers handle it correctly. tsup's esbuild backend handles most cases, but edge cases around `__dirname`, `import.meta.url`, and dynamic imports can produce subtle runtime errors in the CJS output that don't appear in ESM.
+
+**Consequences:** The CLI works in ESM mode but breaks when consumed as CJS. Users on older Node.js versions or with `"type": "commonjs"` in their project hit cryptic errors. Since Ground Control is project-agnostic and must scaffold into any repo, it will encounter diverse module configurations.
+
+**Prevention:**
+- **Ship ESM-only** for the CLI binary (the `gc` command) — it's a standalone executable, not a library consumed by other code. Only the Feedback SDK (Phase 5) needs dual format since it's imported by host projects
+- If CJS output is required, **test CJS explicitly** in CI: `node -e "require('./dist/index.cjs')"` alongside the ESM path
+- Pin ESM-only dependencies and verify tsup handles them correctly in each format before shipping
+- Consider **tinyexec** as a lighter alternative to execa — it's 21 kB (vs execa's 308 kB), supports both ESM and CJS, and covers the basic process spawning needs of a CLI tool
+
+**Detection:** CI passing on ESM but users reporting `ERR_REQUIRE_ESM` or `ERR_REQUIRE_CYCLE_MODULE` errors. CJS output producing `ReferenceError: __dirname is not defined` or `import.meta` errors.
+
+**Severity:** MODERATE | **Likelihood:** MEDIUM | **Phase to address:** Phase 6 (CLI packaging)
+
+---
+
 ## Phase-Specific Warnings
 
 | Phase | Likely Pitfall | Mitigation | Severity |
@@ -317,19 +401,24 @@ Mistakes that cause friction or minor inefficiency.
 | Phase 1: Supervisor | Sleep/wake state corruption (#4) | Wall-clock discontinuity detection, full state recovery on wake | CRITICAL |
 | Phase 1: Supervisor | Git index lock deadlock (#2) | Stale lock cleanup at cycle start, serialize git ops | CRITICAL |
 | Phase 1: Supervisor | Rate limit death spiral (#1) | Backoff mode, staggered scheduling, quota tracking | CRITICAL |
+| Phase 1: Supervisor | tmux missing on Windows (#16) | Verify tmux at startup, provide installer, WT fallback | HIGH |
 | Phase 1: Supervisor | Resource contention (#10) | CPU/memory budgets, nice/ionice, sequential teammates | MODERATE |
+| Phase 2: Intelligence | bypassPermissions security (#17) | Sandbox, allowlisted commands, git checkpoints, audit trail | CRITICAL |
 | Phase 2: Intelligence | Context amnesia (#7) | HANDOFF.md between phases, vault reads before implementation | HIGH |
 | Phase 2: Intelligence | Trust erosion (#6) | Cycle reports, graduated autonomy, digest skill | HIGH |
+| Phase 3: Lock/Audit | Semantic merge conflicts (#18) | tsc --noEmit after merge, single-writer for shared code, CI gates | HIGH |
 | Phase 3: Lock/Audit | Lock starvation (#5) | Fairness tracking, yield mechanism | HIGH |
 | Phase 3: Lock/Audit | Push race escalation (#8) | Push windows, dev branch strategy, PR-based merge | HIGH |
 | Phase 3: Lock/Audit | Audit issue flood (#12) | Confidence threshold, issue budget, platform-aware prompts | MODERATE |
 | Phase 4: Knowledge | Vault entropy (#9) | Read-before-write, vault budget, quality metrics | MODERATE |
 | Phase 4: Knowledge | Symlink fragility (#11) | Detect/repair at startup, fallback copy mode | MODERATE |
 | Phase 5: Feedback | Compound errors in fix code (#3) | Architectural reviews, security prompts, complexity budgets | CRITICAL |
+| Phase 6: CLI | ESM/CJS dual format (#19) | Ship ESM-only CLI, test CJS in CI, consider tinyexec | MODERATE |
 | Phase 6: CLI | Cross-platform bash (#15) | Platform abstraction module, compatibility matrix | MINOR |
 
 ## Sources
 
+### Existing Sources (verified)
 - [Stack Overflow: Are bugs and incidents inevitable with AI coding agents? (2026)](https://stackoverflow.blog/2026/01/28/are-bugs-and-incidents-inevitable-with-ai-coding-agents/)
 - [Stack Overflow: Closing the developer AI trust gap (2026)](https://stackoverflow.blog/2026/02/18/closing-the-developer-ai-trust-gap/)
 - [Help Net Security: AI code security risks — 45% vulnerability rate (2025)](https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/)
@@ -344,3 +433,16 @@ Mistakes that cause friction or minor inefficiency.
 - [Obsidian Forum: Merge conflicts when pulling vault](https://forum.obsidian.md/t/merge-conflicts-when-i-pull-my-vault/91334)
 - [Dark Reading: AI coding agent security pitfalls in 2026](https://www.darkreading.com/application-security/coders-adopt-ai-agents-security-pitfalls-lurk-2026)
 - [parallel-cc: Autonomous coordination between Claude Code agents](https://github.com/frankbria/parallel-cc)
+
+### New Sources (pitfalls 16-19)
+- [PJSen Blog: How to run Tmux in Git Bash on Windows](https://blog.pjsen.eu/?p=440) — tmux not bundled with Git Bash, MinTTY requirement
+- [DEV Community: Install Tmux on Git for Windows](https://dev.to/timothydjones/install-tmux-on-git-for-windows-1cf2) — manual MSYS2 package extraction required
+- [Thomas Wiegold: Claude Code dangerously-skip-permissions dangers](https://thomas-wiegold.com/blog/claude-code-dangerously-skip-permissions/) — rm -rf incident, 11GB data loss
+- [Security Boulevard: Claude Code security attack patterns (2026)](https://securityboulevard.com/2026/02/insights-into-claude-code-security-a-new-pattern-of-intelligent-attack-and-defense/) — prompt injection via .docx files
+- [Claude Code: Restrictive subagent permissions — GitHub Issue #20264](https://github.com/anthropics/claude-code/issues/20264) — bypassPermissions unconditionally inherited by subagents
+- [Forrester: Claude Code Security SaaS-pocalypse](https://www.forrester.com/blogs/claude-code-security-causes-a-saas-pocalypse-in-cybersecurity/) — configuration file attack vectors
+- [Level Up Coding: 371 Git Worktrees and Multi-Agent AI (2026)](https://levelup.gitconnected.com/what-371-git-worktrees-taught-me-about-multi-agent-ai-36d4d61acfb5) — semantic merge conflicts, review agent blind spots
+- [Augment Code: Multi-Agent Coding Workspace Guide (2026)](https://www.augmentcode.com/guides/how-to-run-a-multi-agent-coding-workspace) — coordination overhead, single-writer rule for hotspot files
+- [Mike Mason: AI Coding Agents Coherence Through Orchestration (2026)](https://mikemason.ca/writing/ai-coding-agents-jan-2026/) — sequential handoffs beat parallel for small tasks
+- [GitHub: execa ESM-only migration — Issue #489](https://github.com/sindresorhus/execa/issues/489) — breaking change since v6, CJS consumers affected
+- [Jeff Bruchado: ESM in 2026 — End of CommonJS](https://jeffbruchado.com.br/en/blog/esm-2026-end-commonjs-modern-javascript/) — ecosystem migration status, Node.js require(esm) support

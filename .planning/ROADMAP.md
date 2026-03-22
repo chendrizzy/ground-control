@@ -12,7 +12,7 @@ Ground Control delivers autonomous multi-platform development orchestration in 6
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Supervisor & Human Detection** - Bash infrastructure: process lifecycle, git sync, health monitoring, human activity state machine
+- [x] **Phase 1: Supervisor & Human Detection** - Bash infrastructure: process lifecycle, git sync, health monitoring, human activity state machine (completed 2026-03-22)
 - [ ] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills
 - [ ] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT**
 - [ ] **Phase 4: Knowledge Vault** - Self-optimizing knowledge system: vault structure, researcher implementation, Obsidian integration
@@ -37,7 +37,7 @@ Plans:
 - [x] 01-01-PLAN.md — Foundation: test infrastructure, gc-config helper, shared bash modules (config.sh, platform.sh, notify.sh)
 - [x] 01-02-PLAN.md — Git sync module with conflict delegation and push retry (sync.sh)
 - [x] 01-03-PLAN.md — Human activity detection: 3-layer detection, state machine, decision matrix (human-detect.sh)
-- [ ] 01-04-PLAN.md — Health monitoring and supervisor main loop (health.sh, supervisor.sh)
+- [x] 01-04-PLAN.md — Health monitoring and supervisor main loop (health.sh, supervisor.sh)
 
 ### Phase 2: Team Lead & Agent Spawning
 **Goal**: An intelligence layer where a team lead reads project state, spawns specialized teammates (Developer, Auditor, Researcher), manages device bootstrap, and provides user-facing skills
@@ -128,7 +128,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Supervisor & Human Detection | 2/4 | In Progress|  |
+| 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
 | 2. Team Lead & Agent Spawning | 0/3 | Not started | - |
 | 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
 | 4. Knowledge Vault | 0/2 | Not started | - |
