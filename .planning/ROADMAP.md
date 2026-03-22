@@ -31,12 +31,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Placing a `.human-active` lock file (or making uncommitted changes, or running an interactive Claude Code session) causes the supervisor to pause development within one cycle
   4. Human activity state machine transitions correctly through AUTONOMOUS → HUMAN ACTIVE → COOLDOWN → AUTONOMOUS, with `gc resume` skipping cooldown
   5. Health monitor kills stuck sessions (no commits for 30 min), detects low disk space, recovers from sleep/wake, backs off on rate limits, and cleans stale git locks
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Foundation: test infrastructure, gc-config helper, shared bash modules (config.sh, platform.sh, notify.sh)
+- [ ] 01-02-PLAN.md — Git sync module with conflict delegation and push retry (sync.sh)
+- [ ] 01-03-PLAN.md — Human activity detection: 3-layer detection, state machine, decision matrix (human-detect.sh)
+- [ ] 01-04-PLAN.md — Health monitoring and supervisor main loop (health.sh, supervisor.sh)
 
 ### Phase 2: Team Lead & Agent Spawning
 **Goal**: An intelligence layer where a team lead reads project state, spawns specialized teammates (Developer, Auditor, Researcher), manages device bootstrap, and provides user-facing skills
@@ -127,7 +128,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Supervisor & Human Detection | 0/3 | Not started | - |
+| 1. Supervisor & Human Detection | 0/4 | Planning complete | - |
 | 2. Team Lead & Agent Spawning | 0/3 | Not started | - |
 | 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
 | 4. Knowledge Vault | 0/2 | Not started | - |
