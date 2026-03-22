@@ -1,0 +1,28 @@
+{
+  "repo_path": ".",
+  "main_branch": "master",
+  "poll_interval_seconds": 120,
+  "max_session_phases": 3,
+  "platform": "auto",
+  "labels": {
+    "windows_issues": "platform:windows",
+    "macos_issues": "platform:macos",
+    "audit": "audit",
+    "auto_resolved": "auto-resolved"
+  },
+  "notifications": {
+    "enabled": true,
+    "on_sync": false,
+    "on_conflict": true,
+    "on_audit_issue": true,
+    "on_phase_complete": true
+  },
+  "autonomous": {
+    "enabled": true,
+    "gsd_command": "/gsd:autonomous",
+    "fix_issues_before_dev": true,
+    "audit_after_push": true,
+    "auto_pr": true,
+    "pr_batch_size": 1
+  }
+}
