@@ -64,12 +64,12 @@ gc_notify() {
   fi
 
   # Check if notifications are enabled (load if not yet loaded)
-  if [ -z "$ENABLED" ]; then
+  if [ -z "${ENABLED:-}" ]; then
     gc_load_config notifications 2>/dev/null || true
   fi
 
   # If notifications disabled AND priority is not CRITICAL: skip desktop
-  if [ "$ENABLED" = "false" ] && [ "$priority" != "CRITICAL" ]; then
+  if [ "${ENABLED:-}" = "false" ] && [ "$priority" != "CRITICAL" ]; then
     gc_log DEBUG "notify" "Notifications disabled, skipping desktop notification for $priority"
     return 0
   fi
