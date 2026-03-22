@@ -14,9 +14,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SUPV-03**: Health monitor kills sessions with no git commits for 30 minutes and restarts
 - [ ] **SUPV-04**: Health monitor detects session process not running and restarts immediately
 - [ ] **SUPV-05**: Health monitor detects low disk space (<1GB) and pauses development with notification
-- [ ] **SUPV-06**: Git push failures retry up to 3 times before continuing locally with notification
-- [ ] **SUPV-07**: Supervisor performs git sync at each cycle start (fetch, pull, conflict delegation)
-- [ ] **SUPV-08**: Merge conflicts are delegated to a short Claude Code session for resolution
+- [x] **SUPV-06**: Git push failures retry up to 3 times before continuing locally with notification
+- [x] **SUPV-07**: Supervisor performs git sync at each cycle start (fetch, pull, conflict delegation)
+- [x] **SUPV-08**: Merge conflicts are delegated to a short Claude Code session for resolution
 - [ ] **SUPV-09**: Supervisor detects rate limit exhaustion and enters exponential backoff mode *(research addition)*
 - [x] **SUPV-10**: Supervisor cleans stale `.git/index.lock` files at cycle start *(research addition)*
 - [ ] **SUPV-11**: Supervisor detects sleep/wake via wall-clock discontinuity and runs state recovery *(research addition)*
@@ -171,9 +171,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SUPV-03 | Phase 1 | Pending |
 | SUPV-04 | Phase 1 | Pending |
 | SUPV-05 | Phase 1 | Pending |
-| SUPV-06 | Phase 1 | Pending |
-| SUPV-07 | Phase 1 | Pending |
-| SUPV-08 | Phase 1 | Pending |
+| SUPV-06 | Phase 1 | Complete |
+| SUPV-07 | Phase 1 | Complete |
+| SUPV-08 | Phase 1 | Complete |
 | SUPV-09 | Phase 1 | Pending |
 | SUPV-10 | Phase 1 | Complete |
 | SUPV-11 | Phase 1 | Pending |

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-22T21:08:31.275Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-22T21:15:19.766Z"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-22)
 ## Current Position
 
 Phase: 01 (supervisor-human-detection) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Plan: 2 of 4
 
 *Updated after each plan completion*
 | Phase 01 P01 | 9min | 2 tasks | 13 files |
+| Phase 01 P02 | 3min | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -62,6 +63,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Used execSync for Windows npx compatibility in tests
 - [Phase 01]: platform.sh sourced at end of config.sh for single-source consumption
 - [Phase 01]: Zod schemas with .default() enable config-missing-is-ok pattern (D-08)
+- [Phase 01]: do_sync orchestrates fetch+merge but does NOT call do_push -- supervisor decides when to push
+- [Phase 01]: resolve_conflicts uses claude -p --dangerously-skip-permissions --output-format json for headless conflict resolution
 
 ### Pending Todos
 
@@ -75,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T21:08:31.271Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-22T21:15:19.763Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
