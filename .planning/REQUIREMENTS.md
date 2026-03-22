@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Supervisor & Infrastructure
 
 - [ ] **SUPV-01**: Supervisor starts/stops/restarts Claude Code sessions in tmux
-- [ ] **SUPV-02**: Supervisor runs as a persistent loop with configurable poll interval (default 120s)
+- [x] **SUPV-02**: Supervisor runs as a persistent loop with configurable poll interval (default 120s)
 - [ ] **SUPV-03**: Health monitor kills sessions with no git commits for 30 minutes and restarts
 - [ ] **SUPV-04**: Health monitor detects session process not running and restarts immediately
 - [ ] **SUPV-05**: Health monitor detects low disk space (<1GB) and pauses development with notification
@@ -18,9 +18,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SUPV-07**: Supervisor performs git sync at each cycle start (fetch, pull, conflict delegation)
 - [ ] **SUPV-08**: Merge conflicts are delegated to a short Claude Code session for resolution
 - [ ] **SUPV-09**: Supervisor detects rate limit exhaustion and enters exponential backoff mode *(research addition)*
-- [ ] **SUPV-10**: Supervisor cleans stale `.git/index.lock` files at cycle start *(research addition)*
+- [x] **SUPV-10**: Supervisor cleans stale `.git/index.lock` files at cycle start *(research addition)*
 - [ ] **SUPV-11**: Supervisor detects sleep/wake via wall-clock discontinuity and runs state recovery *(research addition)*
-- [ ] **SUPV-12**: Desktop notifications for state transitions (phase complete, human resume, sync conflict, audit issue)
+- [x] **SUPV-12**: Desktop notifications for state transitions (phase complete, human resume, sync conflict, audit issue)
 
 ### Human Activity Detection
 
@@ -167,7 +167,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | SUPV-01 | Phase 1 | Pending |
-| SUPV-02 | Phase 1 | Pending |
+| SUPV-02 | Phase 1 | Complete |
 | SUPV-03 | Phase 1 | Pending |
 | SUPV-04 | Phase 1 | Pending |
 | SUPV-05 | Phase 1 | Pending |
@@ -175,9 +175,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SUPV-07 | Phase 1 | Pending |
 | SUPV-08 | Phase 1 | Pending |
 | SUPV-09 | Phase 1 | Pending |
-| SUPV-10 | Phase 1 | Pending |
+| SUPV-10 | Phase 1 | Complete |
 | SUPV-11 | Phase 1 | Pending |
-| SUPV-12 | Phase 1 | Pending |
+| SUPV-12 | Phase 1 | Complete |
 | HUMN-01 | Phase 1 | Pending |
 | HUMN-02 | Phase 1 | Pending |
 | HUMN-03 | Phase 1 | Pending |

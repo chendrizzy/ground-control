@@ -34,7 +34,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Foundation: test infrastructure, gc-config helper, shared bash modules (config.sh, platform.sh, notify.sh)
+- [x] 01-01-PLAN.md — Foundation: test infrastructure, gc-config helper, shared bash modules (config.sh, platform.sh, notify.sh)
 - [ ] 01-02-PLAN.md — Git sync module with conflict delegation and push retry (sync.sh)
 - [ ] 01-03-PLAN.md — Human activity detection: 3-layer detection, state machine, decision matrix (human-detect.sh)
 - [ ] 01-04-PLAN.md — Health monitoring and supervisor main loop (health.sh, supervisor.sh)
