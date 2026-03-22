@@ -569,9 +569,55 @@ Ground Control minimizes human testing by leveraging the two-device architecture
 | Tier | What | How | Human Needed? |
 |------|------|-----|---------------|
 | **T1 — Automated** | Unit tests, type checks, lint, build | `cargo test`, `pnpm build`, `tsc --noEmit` — runs every commit via CI | No |
-| **T2 — Semi-automated** | Integration tests simulating user flows | Playwright/Tauri test harness — clicks buttons, fills forms, verifies UI state programmatically | No |
+| **T2a — Behavioral** | App responds correctly to inputs | WebDriver/Playwright drives the running app: click, type, assert DOM state | No |
+| **T2b — Visual** | UI renders correctly, no layout breaks | Screenshot capture + pixel-diff against baselines + Claude multimodal analysis | No |
+| **T2c — Interaction flows** | Full user journeys work end-to-end | Scripted multi-step flows (launch → navigate → interact → verify) with DOM + screenshot assertions at each step | No |
 | **T3 — Platform-verified** | "Does this work on real Windows/macOS?" | Each device runs its platform tests natively. `dev/windows` runs ON Windows, `dev/macos` runs ON macOS. The two-device architecture IS the platform validation. | No |
-| **T4 — Human-gated** | Subjective UX, visual polish, "does this feel right?" | Batched into UAT queue, human reviews between cycles via `/gc:verify` | Yes (batched) |
+| **T4 — Human-gated** | Subjective UX, "does this feel right?" | Batched into UAT queue, human reviews between cycles via `/gc:verify` | Yes (batched) |
+
+### 11.2 T2 Deep Dive — Automated App Interaction + Visual Validation
+
+T2 is the most technically interesting tier. It replaces the "human clicks through the app" testing pattern with three autonomous layers:
+
+**T2a — Behavioral testing (headless, DOM-based):**
+- Tauri apps expose their webview via `tauri-driver` (WebDriver protocol) or Playwright with the webview target
+- Tests drive the actual running app: click buttons, type in search fields, toggle filters, navigate between views
+- Assertions are DOM-based: "element `#search-results` contains 5 children", "element `.baseline-row` has `display: none`"
+- Example tests:
+  - Type "zoom" in library search → assert results container has children from multiple apps
+  - Click "Hide common shortcuts" toggle → assert all `.is-baseline` rows are hidden
+  - Open library from tray → assert library window is visible and sidebar has >0 app entries
+- Runs headless (no display needed), fully autonomous, fast (<30s per test suite)
+
+**T2b — Visual validation (screenshot + AI analysis):**
+- At key states during T2a flows, Playwright captures full-page screenshots
+- **Pixel-diff regression detection:** Compare against known-good baseline screenshots stored in `.ground-control/visual-baselines/`. Flag if diff exceeds threshold (e.g., >2% pixel difference). Catches: broken layouts, missing icons, CSS regressions, rendering glitches.
+- **AI visual analysis (Claude multimodal):** When pixel-diff flags a change OR on first run (no baseline), the supervisor's Claude session reads the screenshot and evaluates:
+  - "Are shortcuts displayed in grouped columns?"
+  - "Is text readable against the background?"
+  - "Are there overlapping elements or layout breaks?"
+  - "Does the UI match light/dark mode correctly?"
+- Claude's assessment is structured (pass/fail per criterion) and logged. Failed items enter the fix pipeline.
+- Baseline screenshots are updated automatically when changes are intentional (tied to commits that modify UI files).
+
+**T2c — Interaction flow testing (multi-step journeys):**
+- Scripted end-to-end flows that simulate real user sessions:
+  1. Launch app → verify tray icon appears
+  2. Click "Open Library" in tray → verify library window opens
+  3. Wait for scan to complete → verify app list populates
+  4. Select an app → verify shortcuts display
+  5. Type search query → verify results filter
+  6. Toggle baseline filter → verify common shortcuts hide/show
+  7. Close library → verify window closes without crash
+- Each step captures: DOM state assertions + screenshot + timing
+- Catches state machine bugs, navigation errors, and lifecycle issues that unit tests cannot
+
+**Framework integration (project-agnostic):**
+- Ground Control provides a test template generator: `gc init --tests` creates a starter test suite
+- For Tauri apps: auto-detects `tauri.conf.json`, generates Playwright + tauri-driver config
+- For web apps: generates standard Playwright config
+- For CLI tools: generates input/output assertion scripts
+- Visual baselines stored in `.ground-control/visual-baselines/{platform}/` — platform-specific since rendering differs between Windows and macOS
 
 ### 11.2 How T3 Replaces Manual Platform Testing
 
