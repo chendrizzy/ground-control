@@ -234,9 +234,59 @@ COOLDOWN ──(new signal)──→ HUMAN ACTIVE (timer resets)
 - **Implicit:** All detection layers clear for 5 continuous minutes → resumes with desktop notification
 - **Stale safety:** Lock older than 4 hours → auto-expire + notify
 
-## 6. Shared Code Lock Protocol
+## 6. Bootstrap Coordination — Multi-Device Setup Detection
 
-### 6.1 Priority Hierarchy
+### 6.1 The Problem
+
+Ground Control runs on multiple devices independently. Each device runs `gc init` at a different time. The system needs to know when all devices are set up and ready before activating collaborative features (cross-audit, lock protocol, sync). No direct device-to-device communication is available — only the shared git repo.
+
+### 6.2 Device Manifest Protocol
+
+During `gc init`, each device writes a manifest file and pushes it to master:
+
+```
+.ground-control/devices/{platform}.json
+```
+
+```json
+{
+  "platform": "windows",
+  "hostname": "DESKTOP-ABC123",
+  "initialized": "2026-03-22T15:00:00Z",
+  "gc_version": "0.1.0",
+  "dev_branch": "dev/windows",
+  "status": "ready"
+}
+```
+
+### 6.3 Operational Modes
+
+The supervisor reads `.ground-control/devices/*.json` at every cycle start to determine the mode:
+
+| Mode | Condition | Behavior |
+|------|-----------|----------|
+| **Solo** | Only this device's manifest exists | Dev runs normally. Audit skipped. Lock protocol disabled (unnecessary). Vault updates run. |
+| **Pending partner** | This device ready, partner not yet | Dev runs. Sync watches for new manifests on master. Log: "Waiting for partner device." |
+| **Collaborative** | 2+ device manifests with `status: ready` | Full cycle: dev + audit + sync + lock protocol + vault. Cross-audit targets other platform(s). |
+
+### 6.4 Transition Behavior
+
+- **Solo → Collaborative:** Automatic. Next sync cycle sees new manifest on master → activates full protocol. Desktop notification: "Partner device detected ({platform}). Collaborative mode active."
+- **Collaborative → Solo:** If a device manifest is removed or marked `status: offline`, the remaining device falls back to solo mode. Notification: "Partner device offline. Continuing in solo mode."
+- **Adding a 3rd+ device:** The manifest protocol supports N devices. Each new `{platform}.json` is detected and integrated. Lock protocol and audit scope expand automatically.
+
+### 6.5 Edge Cases
+
+| Scenario | Handling |
+|----------|----------|
+| Device B runs `gc init` but never pushes | Device A stays in solo mode — correct behavior (can't collaborate if can't push) |
+| Both devices init simultaneously | Both push manifests. Next sync cycle on each device sees the other's manifest → both enter collaborative mode |
+| Device goes offline mid-session | No manifest change needed. Sync failures are handled by retry logic. If offline for extended period, human can set `status: offline` in manifest |
+| Re-init on same platform | Overwrites existing manifest with updated timestamp and version. No disruption. |
+
+## 7. Shared Code Lock Protocol (activates in Collaborative mode)
+
+### 7.1 Priority Hierarchy
 
 | Priority | Lock Holder | Behavior |
 |----------|-------------|----------|
@@ -245,7 +295,7 @@ COOLDOWN ──(new signal)──→ HUMAN ACTIVE (timer resets)
 | P3 (deferred) | Autonomous (other device) | Lock is busy. Skip shared changes, continue platform-only work. |
 | P4 (open) | No lock (free) | First team to need shared code claims the lock. |
 
-### 6.2 Lock File Schema
+### 7.2 Lock File Schema
 
 Location: `.planning/shared-lock.json` (tracked by git)
 
@@ -260,18 +310,18 @@ Location: `.planning/shared-lock.json` (tracked by git)
 }
 ```
 
-### 6.3 Self-Healing Rules
+### 7.3 Self-Healing Rules
 
 - Lock older than TTL → auto-expire
 - Lock + no commits for 10 minutes → expire
 - Git push includes lock deletion automatically
 - Race condition (simultaneous claim) → resolved by git push (second pusher fails, retries next cycle)
 
-### 6.4 Symmetry Guarantee
+### 7.4 Symmetry Guarantee
 
 Both teams use identical code paths. The lock module is parameterized by `platform` (auto-detected). Swapping the platform label produces identical behavior.
 
-## 7. Knowledge Vault
+## 8. Knowledge Vault
 
 ### 7.1 Structure
 
@@ -368,7 +418,7 @@ The repo's `.knowledge/` directory is the canonical source (synced via git). To 
 - Cloud sync (iCloud/OneDrive/Dropbox) sees symlink target content and syncs it — but git push/pull is what moves data between development devices
 - `.obsidian/` workspace config is per-device (gitignored), so each device can have its own Obsidian layout preferences
 
-## 8. User Feedback Collection + Autonomous Resolution
+## 9. User Feedback Collection + Autonomous Resolution
 
 ### 8.1 Pipeline
 
@@ -431,7 +481,7 @@ The triage agent (Claude Code, invoked during each cycle) reads new issues and a
 - Both are project-agnostic: configured with repo name + component name
 - Phase 5 wires the SDK into the host project locally (file-based import). npm/crate publishing to registries is deferred to Phase 6 (CLI scaffolding + packaging) to avoid scoping Phase 5 with registry/publishing concerns.
 
-## 9. Turnkey Scaffolding
+## 10. Turnkey Scaffolding
 
 ### 9.1 CLI Tool
 
@@ -510,7 +560,7 @@ Distributed as a Claude Code Skills package. Any project with `.swarm/` config g
 - `/swarm:audit` — trigger cross-platform review
 - `/swarm:vault-health` — run vault optimization
 
-## 10. Testing Strategy
+## 11. Testing Strategy
 
 | Component | Test Approach |
 |-----------|--------------|
@@ -524,7 +574,7 @@ Distributed as a Claude Code Skills package. Any project with `.swarm/` config g
 | CI workflow | GitHub Actions validates on actual runners |
 | End-to-end | Two tmux sessions simulating both devices on same machine |
 
-## 11. Implementation Phases
+## 12. Implementation Phases
 
 | Phase | What | Depends On |
 |-------|------|-----------|
@@ -535,7 +585,7 @@ Distributed as a Claude Code Skills package. Any project with `.swarm/` config g
 | 5 | Feedback SDK + triage + resolution pipeline | Phase 3 |
 | 6 | CLI scaffolding (`swarm init`) + packaging | All above |
 
-## 12. Open Questions
+## 13. Open Questions
 
 1. **Obsidian auto-install** — Should `swarm init` install Obsidian automatically via winget/brew, or just generate the vault and let the user install Obsidian if they want the visual browser?
 2. **Multi-repo support** — Should the system support monorepo setups where platform code lives in separate packages?
