@@ -83,7 +83,7 @@ gc_load_config() {
 
   # Try loading via Node.js gc-config helper
   local config_output
-  config_output=$(node "$GC_DIR/gc-config/index.ts" get "$section" 2>/dev/null)
+  config_output=$(npx tsx "$GC_DIR/gc-config/index.ts" get "$section" 2>/dev/null)
 
   if [ $? -ne 0 ] || [ -z "$config_output" ]; then
     gc_log WARN "config" "Failed to load config section $section, using defaults"
