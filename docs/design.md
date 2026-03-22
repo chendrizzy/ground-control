@@ -560,7 +560,42 @@ Distributed as a Claude Code Skills package. Any project with `.swarm/` config g
 - `/swarm:audit` — trigger cross-platform review
 - `/swarm:vault-health` — run vault optimization
 
-## 11. Testing Strategy
+## 11. Autonomous Validation — Tiered UAT
+
+Ground Control minimizes human testing by leveraging the two-device architecture as a native platform validation system and automating as much UAT as possible.
+
+### 11.1 Validation Tiers
+
+| Tier | What | How | Human Needed? |
+|------|------|-----|---------------|
+| **T1 — Automated** | Unit tests, type checks, lint, build | `cargo test`, `pnpm build`, `tsc --noEmit` — runs every commit via CI | No |
+| **T2 — Semi-automated** | Integration tests simulating user flows | Playwright/Tauri test harness — clicks buttons, fills forms, verifies UI state programmatically | No |
+| **T3 — Platform-verified** | "Does this work on real Windows/macOS?" | Each device runs its platform tests natively. `dev/windows` runs ON Windows, `dev/macos` runs ON macOS. The two-device architecture IS the platform validation. | No |
+| **T4 — Human-gated** | Subjective UX, visual polish, "does this feel right?" | Batched into UAT queue, human reviews between cycles via `/gc:verify` | Yes (batched) |
+
+### 11.2 How T3 Replaces Manual Platform Testing
+
+Traditional cross-platform testing requires a human to build on Platform A, then manually test on Platform B. Ground Control eliminates this:
+
+1. Windows device builds + runs `cargo test` → tests execute against real Win32 APIs, real PE parsing, real registry access
+2. macOS device builds + runs `cargo test` → tests execute against real Accessibility APIs, real plist parsing, real .app bundles
+3. Cross-audit catches platform-specific regressions: Auditor on Windows reviews macOS code for trait violations (and vice versa)
+4. CI gate on PRs to master requires BOTH platforms to pass
+
+**The devices are not simulators — they are the real target platforms.** Every autonomous cycle is a platform integration test.
+
+### 11.3 Human-Gated UAT Queue
+
+Items that genuinely need human eyes are collected, not blocking:
+
+- Each cycle appends to `.ground-control/uat-queue.json`
+- Items include: description, priority, platform, originating phase/plan
+- Desktop notification when queue reaches threshold: "5 items need your review — run `/gc:verify`"
+- Human runs `/gc:verify` at their convenience → walks through items → marks pass/fail
+- Failed items auto-create GitHub Issues and enter the fix pipeline
+- Autonomous development continues unblocked while UAT items wait
+
+### 11.4 Component Testing
 
 | Component | Test Approach |
 |-----------|--------------|
