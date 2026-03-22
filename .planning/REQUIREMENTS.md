@@ -45,6 +45,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **LEAD-07**: Auditor teammate reviews other platform's recent changes (read-only)
 - [ ] **LEAD-08**: Auditor creates GitHub Issues via gh CLI with structured labels (platform, severity, component)
 - [ ] **LEAD-09**: Researcher teammate manages .knowledge/ vault (patterns, flagging, health checks)
+- [ ] **LEAD-13**: Auditor evaluates cross-platform design cohesion — consistent design principles, interaction patterns, and UX intent between Windows and macOS implementations, with lenience for platform-native aesthetic characteristics (native title bars, system fonts, scrollbar styles, etc.)
 - [ ] **LEAD-10**: Team lead updates STATE.md after all teammates complete
 - [ ] **LEAD-11**: Session generates human-readable activity log summarizing what happened *(research addition)*
 - [ ] **LEAD-12**: Phase handoff document (HANDOFF.md) provides context continuity between sessions *(research addition)*
@@ -105,6 +106,19 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SKIL-04**: `/gc:triage` reads new GitHub Issues and applies structured labels
 - [ ] **SKIL-05**: `/gc:audit` manually triggers cross-platform audit
 - [ ] **SKIL-06**: `/gc:vault-health` runs vault health check and optimization
+- [ ] **SKIL-07**: `/gc:verify` walks human through batched UAT queue items, records pass/fail, creates issues for failures
+
+### Autonomous Validation
+
+- [ ] **VALI-01**: T2a behavioral tests — Playwright/WebDriver drives running app headlessly, asserts DOM state after interactions
+- [ ] **VALI-02**: T2b visual regression — pixel-diff against platform-specific baselines in `.ground-control/visual-baselines/{platform}/`, flag if >2% pixels differ
+- [ ] **VALI-03**: T2b Claude multimodal analysis — supervisor's Claude session reads screenshots and evaluates visual quality (layout, readability, overlaps) with structured pass/fail per criterion
+- [ ] **VALI-04**: T2c interaction flow testing — multi-step scripted user journeys with DOM + screenshot + timing assertions at each step
+- [ ] **VALI-05**: T4 UAT queue — human-verification items collected in `.ground-control/uat-queue.json` without blocking development
+- [ ] **VALI-06**: T4 desktop notification when UAT queue reaches configurable review threshold
+- [ ] **VALI-07**: T4 failed UAT items auto-create GitHub Issues with structured labels (severity, component, platform)
+- [ ] **VALI-08**: `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection based on host project type
+- [ ] **VALI-09**: Cross-platform visual comparison — T2b screenshots from both platforms compared for design principle cohesion (layout structure, spacing ratios, color palette, typography hierarchy), with allowances for platform-native rendering differences (system chrome, font rendering, scrollbars)
 
 ### CLI & Packaging
 
@@ -213,6 +227,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SKIL-04 | Phase 2 | Pending |
 | SKIL-05 | Phase 2 | Pending |
 | SKIL-06 | Phase 2 | Pending |
+| SKIL-07 | Phase 2 | Pending |
+| LEAD-13 | Phase 3 | Pending |
 | LOCK-01 | Phase 3 | Pending |
 | LOCK-02 | Phase 3 | Pending |
 | LOCK-03 | Phase 3 | Pending |
@@ -249,17 +265,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLI-06 | Phase 6 | Pending |
 | CLI-07 | Phase 6 | Pending |
 | CLI-08 | Phase 6 | Pending |
+| VALI-01 | Phase 5 | Pending |
+| VALI-02 | Phase 5 | Pending |
+| VALI-03 | Phase 5 | Pending |
+| VALI-04 | Phase 5 | Pending |
+| VALI-05 | Phase 5 | Pending |
+| VALI-06 | Phase 5 | Pending |
+| VALI-07 | Phase 5 | Pending |
+| VALI-08 | Phase 6 | Pending |
+| VALI-09 | Phase 5 | Pending |
 
 **Coverage:**
-- v1 requirements: 83 total (corrected from original 62 count)
-- Mapped to phases: 83
+- v1 requirements: 94 total
+- Mapped to phases: 94
 - Unmapped: 0
 - Phase 1: 21 requirements (SUPV-01–12, HUMN-01–09)
-- Phase 2: 26 requirements (LEAD-01–12, BOOT-01–08, SKIL-01–06)
-- Phase 3: 9 requirements (LOCK-01–09)
+- Phase 2: 27 requirements (LEAD-01–12, BOOT-01–08, SKIL-01–07)
+- Phase 3: 10 requirements (LOCK-01–09, LEAD-13)
 - Phase 4: 9 requirements (VAULT-01–09)
-- Phase 5: 10 requirements (FEED-01–10)
-- Phase 6: 8 requirements (CLI-01–08)
+- Phase 5: 18 requirements (FEED-01–10, VALI-01–07, VALI-09)
+- Phase 6: 9 requirements (CLI-01–08, VALI-08)
 
 ---
 *Requirements defined: 2026-03-22*
