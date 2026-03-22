@@ -24,15 +24,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Human Activity Detection
 
-- [ ] **HUMN-01**: Layer 1 — detect `.human-active` lock file in repo root
-- [ ] **HUMN-02**: Layer 1 — lock file auto-expires after 4 hours with desktop notification
-- [ ] **HUMN-03**: Layer 2 — detect uncommitted changes via `git status --porcelain`
-- [ ] **HUMN-04**: Layer 2 — detect human-authored commits within last 10 minutes (committer != gc-daemon)
-- [ ] **HUMN-05**: Layer 3 — detect interactive Claude Code sessions not spawned by supervisor (platform-specific: tasklist/pgrep)
-- [ ] **HUMN-06**: State machine transitions: AUTONOMOUS -> HUMAN ACTIVE -> COOLDOWN (5 min) -> AUTONOMOUS
-- [ ] **HUMN-07**: Decision matrix gates development/audit/vault operations based on detection signals
-- [ ] **HUMN-08**: Explicit resume via `gc resume` skips cooldown and resumes immediately
-- [ ] **HUMN-09**: Stale lock safety — locks older than 4 hours auto-expire with notification
+- [x] **HUMN-01**: Layer 1 — detect `.human-active` lock file in repo root
+- [x] **HUMN-02**: Layer 1 — lock file auto-expires after 4 hours with desktop notification
+- [x] **HUMN-03**: Layer 2 — detect uncommitted changes via `git status --porcelain`
+- [x] **HUMN-04**: Layer 2 — detect human-authored commits within last 10 minutes (committer != gc-daemon)
+- [x] **HUMN-05**: Layer 3 — detect interactive Claude Code sessions not spawned by supervisor (platform-specific: tasklist/pgrep)
+- [x] **HUMN-06**: State machine transitions: AUTONOMOUS -> HUMAN ACTIVE -> COOLDOWN (5 min) -> AUTONOMOUS
+- [x] **HUMN-07**: Decision matrix gates development/audit/vault operations based on detection signals
+- [x] **HUMN-08**: Explicit resume via `gc resume` skips cooldown and resumes immediately
+- [x] **HUMN-09**: Stale lock safety — locks older than 4 hours auto-expire with notification
 
 ### Team Lead & Teammates
 
@@ -178,15 +178,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SUPV-10 | Phase 1 | Complete |
 | SUPV-11 | Phase 1 | Pending |
 | SUPV-12 | Phase 1 | Complete |
-| HUMN-01 | Phase 1 | Pending |
-| HUMN-02 | Phase 1 | Pending |
-| HUMN-03 | Phase 1 | Pending |
-| HUMN-04 | Phase 1 | Pending |
-| HUMN-05 | Phase 1 | Pending |
-| HUMN-06 | Phase 1 | Pending |
-| HUMN-07 | Phase 1 | Pending |
-| HUMN-08 | Phase 1 | Pending |
-| HUMN-09 | Phase 1 | Pending |
+| HUMN-01 | Phase 1 | Complete |
+| HUMN-02 | Phase 1 | Complete |
+| HUMN-03 | Phase 1 | Complete |
+| HUMN-04 | Phase 1 | Complete |
+| HUMN-05 | Phase 1 | Complete |
+| HUMN-06 | Phase 1 | Complete |
+| HUMN-07 | Phase 1 | Complete |
+| HUMN-08 | Phase 1 | Complete |
+| HUMN-09 | Phase 1 | Complete |
 | LEAD-01 | Phase 2 | Pending |
 | LEAD-02 | Phase 2 | Pending |
 | LEAD-03 | Phase 2 | Pending |
