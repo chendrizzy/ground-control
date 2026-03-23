@@ -1,10 +1,17 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fsExtra from 'fs-extra';
-const { mkdtempSync, existsSync, readJsonSync, removeSync, writeJsonSync, readFileSync } = fsExtra;
-import { join } from 'node:path';
+const { mkdtempSync, existsSync, readJsonSync, removeSync, writeJsonSync, readFileSync, readdirSync, statSync } = fsExtra;
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { scaffoldKnowledge, generateConfig } from '../../src/cli/scaffold.js';
+import { scaffoldKnowledge, generateConfig, scaffoldGroundControl, SCAFFOLD_MANIFEST } from '../../src/cli/scaffold.js';
 import { scaffoldTests } from '../../src/cli/test-scaffold.js';
+
+// Resolve project root from this test file
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const PROJECT_ROOT = resolve(__dirname, '..', '..');
+const GROUND_CONTROL_SRC = join(PROJECT_ROOT, '.ground-control');
 
 describe('scaffoldKnowledge', () => {
   let tmpDir: string;
@@ -111,5 +118,110 @@ describe('scaffoldTests', () => {
     const content = readFileSync(join(tmpDir, 'tests', 'example.test.ts'), 'utf-8');
     expect(content).toContain('vitest');
     expect(content).toContain('should pass');
+  });
+});
+
+describe('scaffold manifest validation', () => {
+  it('SCAFFOLD_MANIFEST.dirs contains every directory in .ground-control/ that has files', () => {
+    const entries = readdirSync(GROUND_CONTROL_SRC, { withFileTypes: true });
+    const dirsWithFiles = entries
+      .filter((e) => e.isDirectory())
+      .filter((name) => {
+        const dirPath = join(GROUND_CONTROL_SRC, name.name);
+        // Check if directory has any files (non-empty)
+        try {
+          const contents = readdirSync(dirPath);
+          return contents.length > 0;
+        } catch {
+          return false;
+        }
+      })
+      .map((e) => e.name);
+
+    // Every dir with files should be in dirs or emptyDirs
+    const allManifestDirs = [...SCAFFOLD_MANIFEST.dirs, ...SCAFFOLD_MANIFEST.emptyDirs.map((d: string) => d.split('/')[0])];
+    for (const dir of dirsWithFiles) {
+      expect(
+        allManifestDirs.includes(dir),
+        `Directory "${dir}" exists in .ground-control/ with files but is not in SCAFFOLD_MANIFEST.dirs or emptyDirs`
+      ).toBe(true);
+    }
+  });
+
+  it('SCAFFOLD_MANIFEST.files contains every non-directory file at .ground-control/ root', () => {
+    const entries = readdirSync(GROUND_CONTROL_SRC, { withFileTypes: true });
+    const rootFiles = entries
+      .filter((e) => e.isFile())
+      .map((e) => e.name);
+
+    for (const file of rootFiles) {
+      expect(
+        (SCAFFOLD_MANIFEST.files as readonly string[]).includes(file),
+        `File "${file}" exists in .ground-control/ root but is not in SCAFFOLD_MANIFEST.files`
+      ).toBe(true);
+    }
+  });
+
+  it('scaffoldGroundControl copies all SCAFFOLD_MANIFEST entries to a temp dir', () => {
+    const tmpDir = mkdtempSync(join(tmpdir(), 'gc-manifest-'));
+    try {
+      scaffoldGroundControl(tmpDir);
+      const dest = join(tmpDir, '.ground-control');
+
+      // All dirs should exist and have content
+      for (const dir of SCAFFOLD_MANIFEST.dirs) {
+        expect(existsSync(join(dest, dir)), `Directory ${dir} should exist in scaffolded output`).toBe(true);
+      }
+
+      // All files should exist
+      for (const file of SCAFFOLD_MANIFEST.files) {
+        expect(existsSync(join(dest, file)), `File ${file} should exist in scaffolded output`).toBe(true);
+      }
+
+      // All emptyDirs should exist
+      for (const dir of SCAFFOLD_MANIFEST.emptyDirs) {
+        expect(existsSync(join(dest, dir)), `Empty dir ${dir} should exist in scaffolded output`).toBe(true);
+      }
+    } finally {
+      removeSync(tmpDir);
+    }
+  });
+
+  it('every file in .ground-control/{scripts,prompts,skills,gc-config}/ exists in scaffolded output', () => {
+    const tmpDir = mkdtempSync(join(tmpdir(), 'gc-manifest-'));
+    try {
+      scaffoldGroundControl(tmpDir);
+      const dest = join(tmpDir, '.ground-control');
+
+      // Recursively walk source and compare
+      function walkFiles(dir: string): string[] {
+        const results: string[] = [];
+        const entries = readdirSync(dir, { withFileTypes: true });
+        for (const entry of entries) {
+          const fullPath = join(dir, entry.name);
+          if (entry.isDirectory()) {
+            results.push(...walkFiles(fullPath));
+          } else {
+            results.push(fullPath);
+          }
+        }
+        return results;
+      }
+
+      for (const subdir of SCAFFOLD_MANIFEST.dirs) {
+        const srcDir = join(GROUND_CONTROL_SRC, subdir);
+        const srcFiles = walkFiles(srcDir);
+
+        for (const srcFile of srcFiles) {
+          const relativePath = srcFile.slice(GROUND_CONTROL_SRC.length + 1);
+          expect(
+            existsSync(join(dest, relativePath)),
+            `File ${relativePath} from source should exist in scaffolded output`
+          ).toBe(true);
+        }
+      }
+    } finally {
+      removeSync(tmpDir);
+    }
   });
 });
