@@ -17,6 +17,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/config.sh"
 type acquire_lock &>/dev/null || source "$SCRIPT_DIR/lock.sh"
+type gc_run_triage &>/dev/null || source "$SCRIPT_DIR/triage.sh"
+type gc_uat_init &>/dev/null || source "$SCRIPT_DIR/uat-queue.sh"
 
 # ══════════════════════════════════════════════════════════════
 # BUILD PROMPT
@@ -45,6 +47,35 @@ build_team_lead_prompt() {
     fi
   fi
 
+  # Run triage on untriaged issues before building prompt
+  gc_run_triage 2>/dev/null || true
+
+  # Check for P0 issues (interrupt development - FEED-04)
+  local p0_issues=""
+  local p0_count=0
+  if command -v gh &>/dev/null; then
+    p0_issues=$(gc_get_priority_issues "P0" 2>/dev/null || echo "[]")
+    p0_count=$(echo "$p0_issues" | node -e "const d=require('fs').readFileSync('/dev/stdin','utf-8');try{console.log(JSON.parse(d).length)}catch{console.log(0)}" 2>/dev/null || echo "0")
+  fi
+
+  # Check for P1 issues (queue ahead - FEED-05)
+  local p1_issues=""
+  local p1_count=0
+  if command -v gh &>/dev/null; then
+    p1_issues=$(gc_get_priority_issues "P1" 2>/dev/null || echo "[]")
+    p1_count=$(echo "$p1_issues" | node -e "const d=require('fs').readFileSync('/dev/stdin','utf-8');try{console.log(JSON.parse(d).length)}catch{console.log(0)}" 2>/dev/null || echo "0")
+  fi
+
+  # Build priority context for prompt
+  local priority_context=""
+  if [ "$p0_count" -gt 0 ] 2>/dev/null; then
+    priority_context="PRIORITY INTERRUPT: $p0_count P0 issue(s) require immediate attention. Fix these BEFORE any phase work.
+P0 issues: $p0_issues"
+  elif [ "$p1_count" -gt 0 ] 2>/dev/null; then
+    priority_context="PRIORITY QUEUE: $p1_count P1 issue(s) should be addressed ahead of feature work.
+P1 issues: $p1_issues"
+  fi
+
   cat <<PROMPT
 You are the ${PLATFORM} team lead for this project.
 Operational mode: ${mode}
@@ -56,8 +87,14 @@ Read these files in this exact order:
 4. ./CLAUDE.md (project conventions)
 
 Lock protocol: ${lock_protocol_status}
-
+${priority_context:+
+Priority issues:
+$priority_context
+}
 Then follow the protocol instructions to execute one phase.
+
+After completing work, ensure the UAT queue is initialized:
+  source .ground-control/scripts/uat-queue.sh && gc_uat_init
 PROMPT
 }
 

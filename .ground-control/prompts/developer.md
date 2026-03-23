@@ -107,6 +107,23 @@ When the team lead assigns you a GitHub Issue to fix, follow this cycle:
   If urgent, note the pattern in your commit message or HANDOFF.md.
   ```
 
+## Post-Work Validation
+
+After completing development work (phase or issue fix), check if validation should be run:
+
+1. **If visual changes were made** (UI components, styles, layouts):
+   - Take screenshots of affected views
+   - Save to `.ground-control/visual-baselines/{platform}/` if creating new baselines
+   - Add UAT item: `source .ground-control/scripts/uat-queue.sh && gc_uat_add "Verify visual changes: DESCRIPTION" "phase-work" "PLATFORM" "visual"`
+
+2. **If behavioral changes were made** (interactions, workflows):
+   - Add UAT item if the change affects user-facing behavior:
+     `gc_uat_add "Verify behavior: DESCRIPTION" "phase-work" "PLATFORM" "functional"`
+
+3. **If new interaction flows were added:**
+   - Consider adding a Playwright test in the project's test suite
+   - Add UAT item: `gc_uat_add "Verify flow: DESCRIPTION" "phase-work" "PLATFORM" "interaction"`
+
 ## Work Priority
 
 The team lead will tell you what to work on. It will be one of:
