@@ -36,19 +36,19 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Team Lead & Teammates
 
-- [ ] **LEAD-01**: Team lead prompt reads STATE.md, ROADMAP.md, CLAUDE.md, protocol.md, and vault health
-- [ ] **LEAD-02**: Team lead checks open GitHub Issues labeled platform:{platform} for P0/P1 priority work
-- [ ] **LEAD-03**: Team lead executes exactly ONE phase per session then exits cleanly
-- [ ] **LEAD-04**: Team lead writes blocker to BLOCKER.md and exits if blocked
+- [x] **LEAD-01**: Team lead prompt reads STATE.md, ROADMAP.md, CLAUDE.md, protocol.md, and vault health
+- [x] **LEAD-02**: Team lead checks open GitHub Issues labeled platform:{platform} for P0/P1 priority work
+- [x] **LEAD-03**: Team lead executes exactly ONE phase per session then exits cleanly
+- [x] **LEAD-04**: Team lead writes blocker to BLOCKER.md and exits if blocked
 - [ ] **LEAD-05**: Developer teammate spawns with bypassPermissions and executes GSD phase or issue fix
 - [ ] **LEAD-06**: Developer teammate scopes work to platform/{this_platform}/ freely, shared code only with lock
 - [ ] **LEAD-07**: Auditor teammate reviews other platform's recent changes (read-only)
 - [ ] **LEAD-08**: Auditor creates GitHub Issues via gh CLI with structured labels (platform, severity, component)
 - [ ] **LEAD-09**: Researcher teammate manages .knowledge/ vault (patterns, flagging, health checks)
 - [ ] **LEAD-13**: Auditor evaluates cross-platform design cohesion — consistent design principles, interaction patterns, and UX intent between Windows and macOS implementations, with lenience for platform-native aesthetic characteristics (native title bars, system fonts, scrollbar styles, etc.)
-- [ ] **LEAD-10**: Team lead updates STATE.md after all teammates complete
-- [ ] **LEAD-11**: Session generates human-readable activity log summarizing what happened *(research addition)*
-- [ ] **LEAD-12**: Phase handoff document (HANDOFF.md) provides context continuity between sessions *(research addition)*
+- [x] **LEAD-10**: Team lead updates STATE.md after all teammates complete
+- [x] **LEAD-11**: Session generates human-readable activity log summarizing what happened *(research addition)*
+- [x] **LEAD-12**: Phase handoff document (HANDOFF.md) provides context continuity between sessions *(research addition)*
 
 ### Bootstrap & Device Coordination
 
@@ -201,18 +201,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HUMN-07 | Phase 1 | Complete |
 | HUMN-08 | Phase 1 | Complete |
 | HUMN-09 | Phase 1 | Complete |
-| LEAD-01 | Phase 2 | Pending |
-| LEAD-02 | Phase 2 | Pending |
-| LEAD-03 | Phase 2 | Pending |
-| LEAD-04 | Phase 2 | Pending |
+| LEAD-01 | Phase 2 | Complete |
+| LEAD-02 | Phase 2 | Complete |
+| LEAD-03 | Phase 2 | Complete |
+| LEAD-04 | Phase 2 | Complete |
 | LEAD-05 | Phase 2 | Pending |
 | LEAD-06 | Phase 2 | Pending |
 | LEAD-07 | Phase 2 | Pending |
 | LEAD-08 | Phase 2 | Pending |
 | LEAD-09 | Phase 2 | Pending |
-| LEAD-10 | Phase 2 | Pending |
-| LEAD-11 | Phase 2 | Pending |
-| LEAD-12 | Phase 2 | Pending |
+| LEAD-10 | Phase 2 | Complete |
+| LEAD-11 | Phase 2 | Complete |
+| LEAD-12 | Phase 2 | Complete |
 | BOOT-01 | Phase 2 | Pending |
 | BOOT-02 | Phase 2 | Pending |
 | BOOT-03 | Phase 2 | Pending |
