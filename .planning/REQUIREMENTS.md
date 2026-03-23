@@ -93,10 +93,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **FEED-04**: P0 issues interrupt development (fix runs first in next cycle)
 - [ ] **FEED-05**: P1 issues queued ahead of feature work (within 3 cycles)
 - [ ] **FEED-06**: Resolution flow: reproduce -> diagnose -> fix -> test -> close -> learn (pattern captured in vault)
-- [ ] **FEED-07**: Feedback SDK (`@ground-control/feedback`) with design-system inheritance (CSS custom properties)
-- [ ] **FEED-08**: SDK falls back to computed style detection (light/dark mode), then OS-native styling
-- [ ] **FEED-09**: SDK headless mode — submission API only, no UI (host project builds its own)
-- [ ] **FEED-10**: Crash report handler captures stack trace + context and auto-creates GitHub Issue
+- [x] **FEED-07**: Feedback SDK (`@ground-control/feedback`) with design-system inheritance (CSS custom properties)
+- [x] **FEED-08**: SDK falls back to computed style detection (light/dark mode), then OS-native styling
+- [x] **FEED-09**: SDK headless mode — submission API only, no UI (host project builds its own)
+- [x] **FEED-10**: Crash report handler captures stack trace + context and auto-creates GitHub Issue
 
 ### Skills
 
@@ -253,10 +253,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FEED-04 | Phase 5 | Pending |
 | FEED-05 | Phase 5 | Pending |
 | FEED-06 | Phase 5 | Pending |
-| FEED-07 | Phase 5 | Pending |
-| FEED-08 | Phase 5 | Pending |
-| FEED-09 | Phase 5 | Pending |
-| FEED-10 | Phase 5 | Pending |
+| FEED-07 | Phase 5 | Complete |
+| FEED-08 | Phase 5 | Complete |
+| FEED-09 | Phase 5 | Complete |
+| FEED-10 | Phase 5 | Complete |
 | CLI-01 | Phase 6 | Pending |
 | CLI-02 | Phase 6 | Pending |
 | CLI-03 | Phase 6 | Pending |

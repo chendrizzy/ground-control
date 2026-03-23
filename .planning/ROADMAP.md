@@ -110,8 +110,8 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — GitHub Issue templates, triage.sh module, config schemas (FeedbackConfig, ValidationConfig), resolution flow in developer.md
-- [ ] 05-02-PLAN.md — Feedback SDK (@ground-control/feedback): widget with design-system inheritance, headless mode, crash handler
+- [x] 05-01-PLAN.md — GitHub Issue templates, triage.sh module, config schemas (FeedbackConfig, ValidationConfig), resolution flow in developer.md
+- [x] 05-02-PLAN.md — Feedback SDK (@ground-control/feedback): widget with design-system inheritance, headless mode, crash handler
 - [ ] 05-03-PLAN.md — T2 validation framework: visual-diff.ts (pixelmatch), multimodal prompt, validation.sh orchestrator (T2a/T2b/T2c)
 - [x] 05-04-PLAN.md — T4 UAT queue: uat-queue.sh module, UatItem/UatQueue Zod schemas, threshold notifications, auto-issue creation
 - [ ] 05-05-PLAN.md — Integration: wire triage + priority routing into team-lead.sh, connect skills to implementation modules, update test runner
