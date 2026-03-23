@@ -96,24 +96,25 @@ Plans:
 ### Phase 5: Feedback, Validation & Issue Resolution
 **Goal**: A complete feedback-to-fix pipeline with autonomous validation: users report issues (GitHub, in-app widget, crash reports), the system triages and prioritizes autonomously, T2 validation catches regressions before humans see them, and T4 UAT queues batch subjective reviews efficiently
 **Depends on**: Phase 3
-**Requirements**: FEED-01, FEED-02, FEED-03, FEED-04, FEED-05, FEED-06, FEED-07, FEED-08, FEED-09, FEED-10, VALI-01, VALI-02, VALI-03, VALI-04, VALI-05, VALI-06, VALI-07
+**Requirements**: FEED-01, FEED-02, FEED-03, FEED-04, FEED-05, FEED-06, FEED-07, FEED-08, FEED-09, FEED-10, VALI-01, VALI-02, VALI-03, VALI-04, VALI-05, VALI-06, VALI-07, VALI-09
 **Success Criteria** (what must be TRUE):
-  1. GitHub Issue templates produce structured bug reports; new issues are auto-triaged with severity (P0–P3), platform, and component labels, and receive an acknowledgment comment
+  1. GitHub Issue templates produce structured bug reports; new issues are auto-triaged with severity (P0-P3), platform, and component labels, and receive an acknowledgment comment
   2. P0 issues interrupt development in the next cycle; P1 issues are queued ahead of feature work within 3 cycles
   3. Feedback SDK (`@ground-control/feedback`) renders a widget that inherits the host app's design system via CSS custom properties, with fallback to computed styles and a headless mode
   4. Crash report handler captures stack trace + context and auto-creates a GitHub Issue
-  5. Resolution flow completes the full cycle: reproduce → diagnose → fix → test → close → learn (pattern captured in vault)
+  5. Resolution flow completes the full cycle: reproduce -> diagnose -> fix -> test -> close -> learn (pattern captured in vault)
   6. T2a behavioral tests drive running app via Playwright/WebDriver headlessly and assert DOM state after interactions
   7. T2b visual regression detects >2% pixel-diff against platform-specific baselines in `.ground-control/visual-baselines/{platform}/`, and supervisor's Claude session analyzes flagged screenshots for quality issues
   8. T2c interaction flow tests execute multi-step scripted user journeys with DOM + screenshot + timing assertions at each step
   9. T4 UAT queue collects human-verification items in `.ground-control/uat-queue.json` without blocking development; desktop notification at configurable threshold; failed items auto-create GitHub Issues
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
-- [ ] 05-04: TBD
+- [ ] 05-01-PLAN.md — GitHub Issue templates, triage.sh module, config schemas (FeedbackConfig, ValidationConfig), resolution flow in developer.md
+- [ ] 05-02-PLAN.md — Feedback SDK (@ground-control/feedback): widget with design-system inheritance, headless mode, crash handler
+- [ ] 05-03-PLAN.md — T2 validation framework: visual-diff.ts (pixelmatch), multimodal prompt, validation.sh orchestrator (T2a/T2b/T2c)
+- [ ] 05-04-PLAN.md — T4 UAT queue: uat-queue.sh module, UatItem/UatQueue Zod schemas, threshold notifications, auto-issue creation
+- [ ] 05-05-PLAN.md — Integration: wire triage + priority routing into team-lead.sh, connect skills to implementation modules, update test runner
 
 ### Phase 6: CLI & Packaging
 **Goal**: A single `gc init` command scaffolds everything Ground Control needs into any repository — including test infrastructure — with auto-detection and sensible defaults
@@ -122,7 +123,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. `gc init` scaffolds `.ground-control/`, `.github/`, `.knowledge/`, and config files into a fresh repository with one command
   2. Auto-detects platform (OS), main branch (git), and Obsidian vault location (priority list with fallback prompt)
-  3. Creates Obsidian symlink, sets up GitHub labels (platform:*, audit, severity:P0–P3), and generates `gc.config.json` with sensible defaults
+  3. Creates Obsidian symlink, sets up GitHub labels (platform:*, audit, severity:P0-P3), and generates `gc.config.json` with sensible defaults
   4. GitHub Actions CI template and PR template are generated for platform-aware validation
   5. `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection, visual baseline directory structure, and CI integration for T1 + T2 tiers
 **Plans**: TBD
@@ -135,7 +136,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if desired).
 
 | Phase | Plans Complete | Status | Completed |
@@ -144,5 +145,5 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
 | 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
-| 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
+| 5. Feedback, Validation & Issue Resolution | 0/5 | Not started | - |
 | 6. CLI & Packaging | 0/3 | Not started | - |
