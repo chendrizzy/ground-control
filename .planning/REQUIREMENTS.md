@@ -87,12 +87,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Feedback & Issue Resolution
 
-- [ ] **FEED-01**: GitHub Issue templates for structured bug reports (OS, version, platform, component, repro steps)
-- [ ] **FEED-02**: Autonomous triage applies severity (P0-P3), platform, and component labels to new issues
-- [ ] **FEED-03**: Triage posts auto-acknowledgment comment confirming receipt and classification
-- [ ] **FEED-04**: P0 issues interrupt development (fix runs first in next cycle)
-- [ ] **FEED-05**: P1 issues queued ahead of feature work (within 3 cycles)
-- [ ] **FEED-06**: Resolution flow: reproduce -> diagnose -> fix -> test -> close -> learn (pattern captured in vault)
+- [x] **FEED-01**: GitHub Issue templates for structured bug reports (OS, version, platform, component, repro steps)
+- [x] **FEED-02**: Autonomous triage applies severity (P0-P3), platform, and component labels to new issues
+- [x] **FEED-03**: Triage posts auto-acknowledgment comment confirming receipt and classification
+- [x] **FEED-04**: P0 issues interrupt development (fix runs first in next cycle)
+- [x] **FEED-05**: P1 issues queued ahead of feature work (within 3 cycles)
+- [x] **FEED-06**: Resolution flow: reproduce -> diagnose -> fix -> test -> close -> learn (pattern captured in vault)
 - [x] **FEED-07**: Feedback SDK (`@ground-control/feedback`) with design-system inheritance (CSS custom properties)
 - [x] **FEED-08**: SDK falls back to computed style detection (light/dark mode), then OS-native styling
 - [x] **FEED-09**: SDK headless mode — submission API only, no UI (host project builds its own)
@@ -247,12 +247,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAULT-07 | Phase 4 | Complete |
 | VAULT-08 | Phase 4 | Complete |
 | VAULT-09 | Phase 4 | Complete |
-| FEED-01 | Phase 5 | Pending |
-| FEED-02 | Phase 5 | Pending |
-| FEED-03 | Phase 5 | Pending |
-| FEED-04 | Phase 5 | Pending |
-| FEED-05 | Phase 5 | Pending |
-| FEED-06 | Phase 5 | Pending |
+| FEED-01 | Phase 5 | Complete |
+| FEED-02 | Phase 5 | Complete |
+| FEED-03 | Phase 5 | Complete |
+| FEED-04 | Phase 5 | Complete |
+| FEED-05 | Phase 5 | Complete |
+| FEED-06 | Phase 5 | Complete |
 | FEED-07 | Phase 5 | Complete |
 | FEED-08 | Phase 5 | Complete |
 | FEED-09 | Phase 5 | Complete |
