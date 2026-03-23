@@ -18,6 +18,7 @@
   },
   "include": [
     ".ground-control/gc-config/**/*.ts",
+    "src/cli/**/*.ts",
     "tests/**/*.ts"
   ],
   "exclude": [
