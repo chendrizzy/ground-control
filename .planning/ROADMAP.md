@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills (completed 2026-03-23)
 - [ ] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT**
 - [x] **Phase 4: Knowledge Vault** - Self-optimizing knowledge system: vault structure, researcher implementation, Obsidian integration (completed 2026-03-23)
-- [ ] **Phase 5: Feedback, Validation & Issue Resolution** - Production pipeline: feedback SDK, crash reports, autonomous triage, priority routing + T2 autonomous validation framework (behavioral, visual, interaction) and T4 human-gated UAT queue
+- [x] **Phase 5: Feedback, Validation & Issue Resolution** - Production pipeline: feedback SDK, crash reports, autonomous triage, priority routing + T2 autonomous validation framework (behavioral, visual, interaction) and T4 human-gated UAT queue (completed 2026-03-23)
 - [ ] **Phase 6: CLI & Packaging** - Scaffolding tool: `gc init`, auto-detection, GitHub setup, configuration generation, test scaffolding (`gc init --tests`)
 
 ## Phase Details
@@ -112,9 +112,9 @@ Plans:
 Plans:
 - [x] 05-01-PLAN.md — GitHub Issue templates, triage.sh module, config schemas (FeedbackConfig, ValidationConfig), resolution flow in developer.md
 - [x] 05-02-PLAN.md — Feedback SDK (@ground-control/feedback): widget with design-system inheritance, headless mode, crash handler
-- [ ] 05-03-PLAN.md — T2 validation framework: visual-diff.ts (pixelmatch), multimodal prompt, validation.sh orchestrator (T2a/T2b/T2c)
+- [x] 05-03-PLAN.md — T2 validation framework: visual-diff.ts (pixelmatch), multimodal prompt, validation.sh orchestrator (T2a/T2b/T2c)
 - [x] 05-04-PLAN.md — T4 UAT queue: uat-queue.sh module, UatItem/UatQueue Zod schemas, threshold notifications, auto-issue creation
-- [ ] 05-05-PLAN.md — Integration: wire triage + priority routing into team-lead.sh, connect skills to implementation modules, update test runner
+- [x] 05-05-PLAN.md — Integration: wire triage + priority routing into team-lead.sh, connect skills to implementation modules, update test runner
 
 ### Phase 6: CLI & Packaging
 **Goal**: A single `gc init` command scaffolds everything Ground Control needs into any repository — including test infrastructure — with auto-detection and sensible defaults
@@ -145,5 +145,5 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
 | 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
-| 5. Feedback, Validation & Issue Resolution | 3/5 | In Progress|  |
+| 5. Feedback, Validation & Issue Resolution | 5/5 | Complete   | 2026-03-23 |
 | 6. CLI & Packaging | 0/3 | Not started | - |
