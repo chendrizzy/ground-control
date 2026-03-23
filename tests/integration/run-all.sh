@@ -38,6 +38,28 @@ for test_file in "${TEST_FILES[@]}"; do
   echo ""
 done
 
+# Explicitly-listed test scripts (test-*.sh naming convention)
+EXPLICIT_TESTS=(
+  "$SCRIPT_DIR/test-audit-track.sh"
+)
+
+for test_file in "${EXPLICIT_TESTS[@]}"; do
+  if [ -f "$test_file" ]; then
+    test_name="$(basename "$test_file")"
+    echo "--- Running: $test_name ---"
+
+    if bash "$test_file"; then
+      echo "PASS: $test_name"
+      PASS=$((PASS + 1))
+    else
+      echo "FAIL: $test_name"
+      FAIL=$((FAIL + 1))
+    fi
+
+    echo ""
+  fi
+done
+
 echo "=== Results: $PASS passed, $FAIL failed ==="
 
 if [ "$FAIL" -gt 0 ]; then
