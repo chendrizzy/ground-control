@@ -126,12 +126,12 @@ Plans:
   3. Creates Obsidian symlink, sets up GitHub labels (platform:*, audit, severity:P0-P3), and generates `gc.config.json` with sensible defaults
   4. GitHub Actions CI template and PR template are generated for platform-aware validation
   5. `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection, visual baseline directory structure, and CI integration for T1 + T2 tiers
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-01-PLAN.md — CLI framework (Commander.js, tsup build) + gc init core scaffolding (.ground-control/, .github/, .knowledge/, gc.config.json)
+- [ ] 06-02-PLAN.md — Obsidian vault detection + symlink, GitHub labels via gh CLI, CI workflow + PR template generation
+- [ ] 06-03-PLAN.md — gc init --tests scaffolding (project type detection, Playwright/vitest templates) + CLI unit tests
 
 ## Progress
 
