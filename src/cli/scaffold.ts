@@ -5,6 +5,21 @@ import { fileURLToPath } from 'node:url';
 import { GcConfigSchema } from './../../.ground-control/gc-config/schema.js';
 
 /**
+ * Scaffold manifest: single source of truth for what gc init copies.
+ * - dirs: directories with content to copy recursively
+ * - files: individual files at .ground-control/ root to copy
+ * - emptyDirs: directories to create empty (runtime-only, no source content)
+ *
+ * Adding a file/dir to .ground-control/ without updating this manifest
+ * will fail the cli-scaffold.test.ts validation test.
+ */
+export const SCAFFOLD_MANIFEST = {
+  dirs: ['scripts', 'prompts', 'skills', 'gc-config'] as const,
+  files: ['protocol.md', 'multimodal-prompt.md', 'visual-diff.ts'] as const,
+  emptyDirs: ['logs', 'devices', 'visual-baselines/windows', 'visual-baselines/macos'] as const,
+} as const;
+
+/**
  * Resolve the scaffold source directory.
  * In development: uses the .ground-control directory at the package root.
  * In dist (bundled): uses ../scaffold relative to the dist output.
@@ -38,26 +53,23 @@ export function scaffoldGroundControl(targetDir: string): void {
   const scaffoldSrc = getScaffoldDir();
   const dest = join(targetDir, '.ground-control');
 
-  // Copy directories
-  const dirsToCopy = ['scripts', 'prompts', 'skills', 'gc-config'];
-  for (const dir of dirsToCopy) {
+  // Copy directories from manifest
+  for (const dir of SCAFFOLD_MANIFEST.dirs) {
     copySync(join(scaffoldSrc, dir), join(dest, dir), { overwrite: true });
   }
 
-  // Copy individual files
-  const filesToCopy = ['protocol.md', 'multimodal-prompt.md', 'visual-diff.ts'];
-  for (const file of filesToCopy) {
+  // Copy individual files from manifest
+  for (const file of SCAFFOLD_MANIFEST.files) {
     const srcFile = join(scaffoldSrc, file);
     if (fsExtra.existsSync(srcFile)) {
       copySync(srcFile, join(dest, file), { overwrite: true });
     }
   }
 
-  // Create empty directories
-  ensureDirSync(join(dest, 'logs'));
-  ensureDirSync(join(dest, 'devices'));
-  ensureDirSync(join(dest, 'visual-baselines', 'windows'));
-  ensureDirSync(join(dest, 'visual-baselines', 'macos'));
+  // Create empty directories from manifest
+  for (const emptyDir of SCAFFOLD_MANIFEST.emptyDirs) {
+    ensureDirSync(join(dest, emptyDir));
+  }
 }
 
 /**
