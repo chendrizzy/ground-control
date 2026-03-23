@@ -54,9 +54,9 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — Device bootstrap: Zod schemas for manifests, mode-detect.sh (Solo/Pending/Collaborative), TDD
 - [x] 02-02-PLAN.md — Team lead protocol.md behavior contract and team-lead.sh launcher script
-- [ ] 02-03-PLAN.md — Teammate prompts: developer.md, auditor.md, researcher.md role definitions
+- [x] 02-03-PLAN.md — Teammate prompts: developer.md, auditor.md, researcher.md role definitions
 - [ ] 02-04-PLAN.md — Supervisor integration: wire team lead + mode detection into supervisor.sh main loop
-- [ ] 02-05-PLAN.md — GC skills: all 7 /gc:* skill files with Claude Code discovery symlinks
+- [x] 02-05-PLAN.md — GC skills: all 7 /gc:* skill files with Claude Code discovery symlinks
 
 ### Phase 3: Lock Protocol & Cross-Audit
 **Goal**: Safe multi-device collaboration where shared code is protected by a lock protocol and cross-platform auditing catches platform-specific issues
