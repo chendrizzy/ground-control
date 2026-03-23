@@ -75,7 +75,7 @@ Plans:
 Plans:
 - [x] 03-01-PLAN.md — Lock module: Zod schemas (LockFileSchema, LockConfigSchema), lock.sh bash module, unit + integration tests
 - [x] 03-02-PLAN.md — Audit tracking: audit-track.sh marker module, auditor.md cross-audit protocol + design cohesion evaluation
-- [ ] 03-03-PLAN.md — Integration: wire lock.sh + audit-track.sh into supervisor.sh, team-lead.sh, protocol.md, developer.md
+- [x] 03-03-PLAN.md — Integration: wire lock.sh + audit-track.sh into supervisor.sh, team-lead.sh, protocol.md, developer.md
 
 ### Phase 4: Knowledge Vault
 **Goal**: A self-optimizing knowledge system where the Researcher teammate captures patterns, manages lifecycle, and maintains vault health with optional Obsidian integration
