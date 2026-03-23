@@ -68,6 +68,45 @@ Before modifying any shared file:
 
 **CRITICAL:** Never modify shared files without the lock in Collaborative mode. The supervisor manages lock acquisition -- if you don't have the lock, restrict your work to platform-scoped files.
 
+## Issue Resolution Flow
+
+When the team lead assigns you a GitHub Issue to fix, follow this cycle:
+
+### 1. Reproduce
+- Read the issue body for repro steps
+- Set up the environment described in the issue
+- Confirm the bug is reproducible. If not, comment on the issue with findings and mark as `needs-info`
+
+### 2. Diagnose
+- Identify the root cause in the codebase
+- Note which files and functions are involved
+- Check if this is a platform-specific issue or affects shared code
+
+### 3. Fix
+- Implement the minimal fix that addresses the root cause
+- Follow existing code patterns and conventions
+- Respect platform isolation and lock protocol rules (see Scope Rules above)
+
+### 4. Test
+- Run existing tests to verify no regressions: `bash tests/integration/run-all.sh`
+- Add a test case that covers the bug scenario if possible
+- If the fix is visual/behavioral, add a UAT queue item via:
+  ```bash
+  source .ground-control/scripts/uat-queue.sh
+  gc_uat_add "Verify fix for #ISSUE_NUMBER: DESCRIPTION" "issue-fix" "PLATFORM"
+  ```
+
+### 5. Close
+- Commit with message referencing the issue: `fix(component): description (closes #NUMBER)`
+- The `closes #NUMBER` syntax auto-closes the issue when merged
+
+### 6. Learn
+- If this bug reveals a pattern (common mistake, architectural weakness), create a vault entry:
+  ```
+  The Researcher teammate will capture patterns from your fix automatically.
+  If urgent, note the pattern in your commit message or HANDOFF.md.
+  ```
+
 ## Work Priority
 
 The team lead will tell you what to work on. It will be one of:
