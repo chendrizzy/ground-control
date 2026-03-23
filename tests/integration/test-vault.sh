@@ -249,6 +249,110 @@ vault_create_entry "experiment" "type-test-exp" "test"
 assert_file_exists "experiment entry created" ".knowledge/experiments/type-test-exp.md"
 
 echo ""
+echo "=== Lifecycle & Meta Integration Tests ==="
+echo ""
+
+# ── Test 13: vault_flag_stale flags old active entries ──
+echo "--- vault_flag_stale ---"
+# Reset test-pattern to active for this test
+vault_update_field ".knowledge/patterns/test-pattern.md" "status" "active"
+# Set updated to 31 days ago
+old_date_31=$(node -e "console.log(new Date(Date.now() - 31*86400000).toISOString().replace(/\.\d+Z/,'Z'))")
+vault_update_field ".knowledge/patterns/test-pattern.md" "updated" "$old_date_31"
+flagged_count=$(vault_flag_stale)
+new_status=$(vault_read_field ".knowledge/patterns/test-pattern.md" "status")
+assert_eq "vault_flag_stale changes active to flagged" "flagged" "$new_status"
+assert_contains "vault_flag_stale returns count" "1" "$flagged_count"
+
+# ── Test 14: vault_flag_stale skips non-active ──
+echo "--- vault_flag_stale skips non-active ---"
+vault_create_entry "pattern" "skip-validated" "test"
+vault_update_field ".knowledge/patterns/skip-validated.md" "status" "validated"
+old_date_32=$(node -e "console.log(new Date(Date.now() - 32*86400000).toISOString().replace(/\.\d+Z/,'Z'))")
+vault_update_field ".knowledge/patterns/skip-validated.md" "updated" "$old_date_32"
+vault_flag_stale > /dev/null
+skip_status=$(vault_read_field ".knowledge/patterns/skip-validated.md" "status")
+assert_eq "vault_flag_stale skips validated entries" "validated" "$skip_status"
+
+# ── Test 15: vault_archive_flagged archives old flagged entries ──
+echo "--- vault_archive_flagged ---"
+vault_create_entry "pattern" "archive-me" "test"
+vault_update_field ".knowledge/patterns/archive-me.md" "status" "flagged"
+old_date_91=$(node -e "console.log(new Date(Date.now() - 91*86400000).toISOString().replace(/\.\d+Z/,'Z'))")
+vault_update_field ".knowledge/patterns/archive-me.md" "updated" "$old_date_91"
+archived_count=$(vault_archive_flagged)
+# Original file should no longer exist
+archive_gone=false
+[ ! -f ".knowledge/patterns/archive-me.md" ] && archive_gone=true
+assert_eq "vault_archive_flagged removes original file" "true" "$archive_gone"
+# File should exist in _meta/archived/ with the slug in its name
+archived_found=false
+ls .knowledge/_meta/archived/*archive-me* >/dev/null 2>&1 && archived_found=true
+assert_eq "vault_archive_flagged moves to _meta/archived/" "true" "$archived_found"
+
+# ── Test 16: vault_update_references counts correctly ──
+echo "--- vault_update_references ---"
+vault_create_entry "pattern" "entry-a" "test"
+vault_create_entry "hypothesis" "entry-b" "test"
+vault_create_entry "hypothesis" "entry-c" "test"
+echo "See [[entry-a]] for details." >> ".knowledge/hypotheses/entry-b.md"
+echo "Related: [[entry-a]]" >> ".knowledge/hypotheses/entry-c.md"
+vault_update_references
+ref_count_a=$(vault_read_field ".knowledge/patterns/entry-a.md" "reference_count")
+assert_eq "vault_update_references sets entry-a refs to 2" "2" "$ref_count_a"
+
+# ── Test 17: vault_promote_validated promotes 3+ ref entries ──
+echo "--- vault_promote_validated ---"
+vault_create_entry "pattern" "popular-entry" "test"
+vault_update_field ".knowledge/patterns/popular-entry.md" "reference_count" "3"
+vault_promote_validated
+promoted_status=$(vault_read_field ".knowledge/patterns/popular-entry.md" "status")
+assert_eq "vault_promote_validated promotes active entry with 3 refs" "validated" "$promoted_status"
+
+# ── Test 18: vault_generate_index creates index with wikilinks ──
+echo "--- vault_generate_index ---"
+vault_generate_index
+assert_file_exists "vault_generate_index creates _meta/index.md" ".knowledge/_meta/index.md"
+index_content=$(cat ".knowledge/_meta/index.md")
+assert_contains "index contains ## Patterns section" "## Patterns" "$index_content"
+assert_contains "index contains ## Decisions section" "## Decisions" "$index_content"
+# Use grep -F for fixed-string match (wikilink brackets confuse regex)
+if echo "$index_content" | grep -qF "[[entry-a]]"; then
+  echo "  PASS: index contains wikilink for entry-a"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL: index contains wikilink for entry-a"
+  FAIL=$((FAIL + 1))
+fi
+if echo "$index_content" | grep -qF "[[popular-entry]]"; then
+  echo "  PASS: index contains wikilink for popular-entry"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL: index contains wikilink for popular-entry"
+  FAIL=$((FAIL + 1))
+fi
+
+# ── Test 19: vault_health_check creates health report ──
+echo "--- vault_health_check ---"
+vault_health_check
+assert_file_exists "vault_health_check creates _meta/health.md" ".knowledge/_meta/health.md"
+health_content=$(cat ".knowledge/_meta/health.md")
+assert_contains "health report contains Total Entries" "Total Entries" "$health_content"
+assert_contains "health report contains Active metric" "Active" "$health_content"
+assert_contains "health report contains Flagged metric" "Flagged" "$health_content"
+
+# ── Test 20: vault_check_evolution runs without error below threshold ──
+echo "--- vault_check_evolution (below threshold) ---"
+# Create 4 entries with same tag (below threshold of 5)
+for i in 1 2 3 4; do
+  vault_create_entry "experiment" "evo-test-$i" "test"
+  vault_update_field ".knowledge/experiments/evo-test-$i.md" "tags" "[cross-platform]"
+done
+evo_exit=0
+vault_check_evolution || evo_exit=$?
+assert_eq "vault_check_evolution exits 0 below threshold" "0" "$evo_exit"
+
+echo ""
 echo "=== Results: $PASS passed, $FAIL failed ==="
 
 [ "$FAIL" -eq 0 ]

@@ -42,6 +42,7 @@ done
 EXPLICIT_TESTS=(
   "$SCRIPT_DIR/test-audit-track.sh"
   "$SCRIPT_DIR/test-lock.sh"
+  "$SCRIPT_DIR/test-vault.sh"
 )
 
 for test_file in "${EXPLICIT_TESTS[@]}"; do
