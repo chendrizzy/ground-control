@@ -16,6 +16,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/config.sh"
+type acquire_lock &>/dev/null || source "$SCRIPT_DIR/lock.sh"
 
 # ══════════════════════════════════════════════════════════════
 # BUILD PROMPT
@@ -29,6 +30,21 @@ source "$SCRIPT_DIR/config.sh"
 build_team_lead_prompt() {
   local mode="${1:-SOLO}"
 
+  # Compute lock protocol status for the prompt
+  local lock_protocol_status="disabled (Solo mode)"
+  if [ "$mode" = "COLLABORATIVE" ]; then
+    if [ -f ".planning/shared-lock.json" ]; then
+      local lock_owner
+      lock_owner=$(node -e "
+        const fs = require('fs');
+        try { const l = JSON.parse(fs.readFileSync(process.argv[1], 'utf-8')); console.log(l.owner || 'unknown'); } catch(e) { console.log('unknown'); }
+      " ".planning/shared-lock.json" 2>/dev/null)
+      lock_protocol_status="active (lock held by $lock_owner)"
+    else
+      lock_protocol_status="active (no lock held)"
+    fi
+  fi
+
   cat <<PROMPT
 You are the ${PLATFORM} team lead for this project.
 Operational mode: ${mode}
@@ -38,6 +54,8 @@ Read these files in this exact order:
 2. .planning/STATE.md (your current position)
 3. .planning/ROADMAP.md (the phase plan)
 4. ./CLAUDE.md (project conventions)
+
+Lock protocol: ${lock_protocol_status}
 
 Then follow the protocol instructions to execute one phase.
 PROMPT

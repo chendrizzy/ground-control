@@ -31,6 +31,8 @@ source "$SCRIPT_DIR/human-detect.sh"
 source "$SCRIPT_DIR/health.sh"
 source "$SCRIPT_DIR/mode-detect.sh"
 source "$SCRIPT_DIR/team-lead.sh"
+source "$SCRIPT_DIR/lock.sh"
+source "$SCRIPT_DIR/audit-track.sh"
 
 # ══════════════════════════════════════════════════════════════
 # PARSE CLI FLAGS
@@ -158,10 +160,14 @@ write_cycle_summary() {
   local duration=$(( cycle_end - cycle_start ))
   local summary_file="$LOGS_DIR/cycle-${cycle_num}.json"
 
+  # Read lock status for cycle summary (informational)
+  local lock_status
+  lock_status=$(check_lock_status 2>/dev/null || echo "UNKNOWN")
+
   # Use printf for JSON construction (no jq dependency)
-  printf '{"cycle":%d,"start":%d,"end":%d,"duration_seconds":%d,"platform":"%s","sync_result":"%s","human_state":"%s","health_status":"%s","session_ran":%s}\n' \
+  printf '{"cycle":%d,"start":%d,"end":%d,"duration_seconds":%d,"platform":"%s","sync_result":"%s","human_state":"%s","health_status":"%s","session_ran":%s,"lock_status":"%s"}\n' \
     "$cycle_num" "$cycle_start" "$cycle_end" "$duration" \
-    "$PLATFORM" "$sync_result" "$human_state" "$health_status" "$session_ran" \
+    "$PLATFORM" "$sync_result" "$human_state" "$health_status" "$session_ran" "$lock_status" \
     > "$summary_file"
 
   gc_log INFO "supervisor" "Cycle summary written to $summary_file"
@@ -218,6 +224,9 @@ run_cycle() {
         return 0
       fi
 
+      # Expire stale locks before any work (self-healing per D-05, D-06)
+      expire_stale_locks
+
       # Launch team lead session (per D-01, D-02)
       gc_log INFO "supervisor" "Launching team lead in $current_mode mode"
       launch_team_lead "$current_mode"
@@ -229,6 +238,9 @@ run_cycle() {
       if [ $tl_exit -ne 0 ]; then
         gc_log WARN "supervisor" "Team lead exited with code $tl_exit"
       fi
+
+      # Release lock if we held it (safe no-op if we don't own it)
+      release_lock
 
       # Handle session exit (per D-16: recheck before push)
       local session_exit=$tl_exit
