@@ -118,6 +118,92 @@ else
   fail "write_cycle_summary did not create $_summary_file"
 fi
 
+# ── Test 7: Sources mode-detect.sh ──
+echo ""
+echo "Test 7: supervisor.sh sources mode-detect.sh"
+if grep -q "source.*mode-detect\.sh" "$SUPERVISOR_SCRIPT" 2>/dev/null; then
+  pass "Sources mode-detect.sh"
+else
+  fail "Does NOT source mode-detect.sh"
+fi
+
+# ── Test 8: Sources team-lead.sh ──
+echo ""
+echo "Test 8: supervisor.sh sources team-lead.sh"
+if grep -q "source.*team-lead\.sh" "$SUPERVISOR_SCRIPT" 2>/dev/null; then
+  pass "Sources team-lead.sh"
+else
+  fail "Does NOT source team-lead.sh"
+fi
+
+# ── Test 9: Calls detect_mode_transition ──
+echo ""
+echo "Test 9: supervisor.sh calls detect_mode_transition in run_cycle"
+if grep -q "detect_mode_transition" "$SUPERVISOR_SCRIPT" 2>/dev/null; then
+  pass "Calls detect_mode_transition"
+else
+  fail "Does NOT call detect_mode_transition"
+fi
+
+# ── Test 10: Calls launch_team_lead ──
+echo ""
+echo "Test 10: supervisor.sh calls launch_team_lead in run_cycle"
+# Verify it is inside the run_cycle function
+_run_cycle_body=$(sed -n '/^run_cycle()/,/^}/p' "$SUPERVISOR_SCRIPT")
+if echo "$_run_cycle_body" | grep -q "launch_team_lead"; then
+  pass "launch_team_lead called in run_cycle"
+else
+  fail "launch_team_lead NOT found in run_cycle"
+fi
+
+# ── Test 11: No generic dev prompt in AUTONOMOUS section ──
+echo ""
+echo "Test 11: Old generic dev prompt is NOT in supervisor.sh"
+if grep -q "Read ./CLAUDE.md and .planning/STATE.md" "$SUPERVISOR_SCRIPT" 2>/dev/null; then
+  fail "Old generic dev prompt still present"
+else
+  pass "Old generic dev prompt removed"
+fi
+
+# ── Test 12: write_manifest in preflight ──
+echo ""
+echo "Test 12: supervisor.sh calls write_manifest in preflight"
+_preflight_body=$(sed -n '/^preflight()/,/^}/p' "$SUPERVISOR_SCRIPT")
+if echo "$_preflight_body" | grep -q "write_manifest"; then
+  pass "write_manifest called in preflight"
+else
+  fail "write_manifest NOT found in preflight"
+fi
+
+# ── Test 13: check_team_lead_results in run_cycle ──
+echo ""
+echo "Test 13: supervisor.sh calls check_team_lead_results"
+if echo "$_run_cycle_body" | grep -q "check_team_lead_results"; then
+  pass "check_team_lead_results called in run_cycle"
+else
+  fail "check_team_lead_results NOT found in run_cycle"
+fi
+
+# ── Test 14: gc.config.json team_lead section ──
+echo ""
+echo "Test 14: gc.config.json team_lead section readable via gc-config CLI"
+_tl_output=$(npx tsx "$REPO_ROOT/.ground-control/gc-config/index.ts" get team_lead 2>/dev/null)
+if echo "$_tl_output" | grep -q "DEVELOPER_TIMEOUT_SECONDS"; then
+  pass "team_lead section outputs DEVELOPER_TIMEOUT_SECONDS"
+else
+  fail "team_lead section missing DEVELOPER_TIMEOUT_SECONDS (got: '$_tl_output')"
+fi
+
+# ── Test 15: gc.config.json bootstrap section ──
+echo ""
+echo "Test 15: gc.config.json bootstrap section readable via gc-config CLI"
+_bs_output=$(npx tsx "$REPO_ROOT/.ground-control/gc-config/index.ts" get bootstrap 2>/dev/null)
+if echo "$_bs_output" | grep -q "MODE"; then
+  pass "bootstrap section outputs MODE"
+else
+  fail "bootstrap section missing MODE (got: '$_bs_output')"
+fi
+
 # ── Summary ──
 echo ""
 echo "================================"
