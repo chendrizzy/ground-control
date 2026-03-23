@@ -45,7 +45,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **LEAD-07**: Auditor teammate reviews other platform's recent changes (read-only)
 - [x] **LEAD-08**: Auditor creates GitHub Issues via gh CLI with structured labels (platform, severity, component)
 - [x] **LEAD-09**: Researcher teammate manages .knowledge/ vault (patterns, flagging, health checks)
-- [ ] **LEAD-13**: Auditor evaluates cross-platform design cohesion — consistent design principles, interaction patterns, and UX intent between Windows and macOS implementations, with lenience for platform-native aesthetic characteristics (native title bars, system fonts, scrollbar styles, etc.)
+- [x] **LEAD-13**: Auditor evaluates cross-platform design cohesion — consistent design principles, interaction patterns, and UX intent between Windows and macOS implementations, with lenience for platform-native aesthetic characteristics (native title bars, system fonts, scrollbar styles, etc.)
 - [x] **LEAD-10**: Team lead updates STATE.md after all teammates complete
 - [x] **LEAD-11**: Session generates human-readable activity log summarizing what happened *(research addition)*
 - [x] **LEAD-12**: Phase handoff document (HANDOFF.md) provides context continuity between sessions *(research addition)*
@@ -228,7 +228,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SKIL-05 | Phase 2 | Complete |
 | SKIL-06 | Phase 2 | Complete |
 | SKIL-07 | Phase 2 | Complete |
-| LEAD-13 | Phase 3 | Pending |
+| LEAD-13 | Phase 3 | Complete |
 | LOCK-01 | Phase 3 | Pending |
 | LOCK-02 | Phase 3 | Pending |
 | LOCK-03 | Phase 3 | Pending |
