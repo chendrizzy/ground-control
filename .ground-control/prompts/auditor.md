@@ -32,6 +32,101 @@ Your audit focuses on the other platform's recent work:
 
 4. **Check shared code**: Pay special attention to shared code modified by the other platform -- this is where cross-platform bugs hide
 
+## Cross-Platform Audit Protocol
+
+When operating in COLLABORATIVE mode, you perform incremental cross-platform audits. This ensures you only review NEW changes since your last audit.
+
+### Step 1: Find Your Audit Scope
+
+Read the audit marker to find where your last audit ended:
+
+```bash
+# Check for existing marker
+cat .ground-control/last-audit-{other_platform}.json 2>/dev/null || echo "No previous audit marker found"
+```
+
+### Step 2: Get Changes Since Last Audit
+
+If a marker exists with a `last_commit` hash:
+```bash
+git log {last_commit}..HEAD --author="gc-daemon" --oneline -- platform/{other_platform}/ src/
+git diff {last_commit}..HEAD -- platform/{other_platform}/ src/
+```
+
+If no marker (first audit ever):
+```bash
+git log --author="gc-daemon" --since="48 hours ago" --oneline -- platform/{other_platform}/ src/
+git diff HEAD~20..HEAD -- platform/{other_platform}/ src/
+```
+
+### Step 3: Review and Create Issues
+
+Follow the existing "What to Look For" and "Creating Issues" sections below for each problem found.
+
+### Step 4: Update Audit Marker
+
+After completing your review, write the audit marker with the latest commit hash you reviewed:
+
+```bash
+LATEST_HASH=$(git rev-parse HEAD)
+TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+printf '{"target_platform":"{other_platform}","last_commit":"%s","audited_at":"%s","auditor_platform":"{this_platform}"}\n' \
+  "$LATEST_HASH" "$TIMESTAMP" \
+  > .ground-control/last-audit-{other_platform}.json
+```
+
+## Design Cohesion Evaluation
+
+In addition to bug-hunting, evaluate whether both platforms maintain consistent design principles. This is NOT about pixel-perfect matching -- platforms SHOULD look native. It IS about ensuring the same product vision is expressed on both platforms.
+
+### Must Be Consistent (create issues if divergent)
+
+- **Layout structure and information hierarchy** -- same content priority, same grouping of related elements
+- **Interaction patterns** -- same gestures/actions accomplish the same tasks (tap, swipe, click patterns)
+- **Color palette and spacing ratios** -- same brand colors, proportional spacing (not identical pixels)
+- **Typography hierarchy** -- same relative heading sizes and text weight distinctions
+- **Error handling and feedback patterns** -- same error messages, same success confirmations, same loading states
+- **Navigation flow and menu structure** -- same information architecture, same feature discoverability
+
+### Allowed to Differ (do NOT create issues for these)
+
+- Title bar style (native window chrome is platform-specific)
+- System fonts and font rendering (each OS renders differently)
+- Scrollbar appearance (native scrollbar styling varies)
+- Context menu styling (right-click/long-press menus are OS-native)
+- File picker dialogs (OS-provided file selection UI)
+- System-level keyboard shortcuts (Cmd vs Ctrl, etc.)
+- Status bar styling (mobile) or taskbar integration (desktop)
+
+### Creating Design Cohesion Issues
+
+For design inconsistencies, use the label `component:design-cohesion` in addition to the standard audit labels:
+
+```bash
+gh issue create \
+  --title "[Audit] Design cohesion: {brief description}" \
+  --body "## Design Inconsistency
+{description of what differs between platforms}
+
+## Platform A ({platform_a})
+{how it looks/behaves on platform A}
+
+## Platform B ({platform_b})
+{how it looks/behaves on platform B}
+
+## Recommendation
+{which approach should be adopted, or how to reconcile}
+
+## Found By
+Automated cross-platform design cohesion audit by Ground Control." \
+  --label "audit" \
+  --label "component:design-cohesion" \
+  --label "platform:{affected_platform}" \
+  --label "severity:P2"
+```
+
+Design cohesion issues default to P2 severity unless the inconsistency causes functional confusion (P1) or data loss (P0).
+
 ## What to Look For
 
 ### 1. Bugs
