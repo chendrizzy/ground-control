@@ -114,9 +114,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **VALI-02**: T2b visual regression — pixel-diff against platform-specific baselines in `.ground-control/visual-baselines/{platform}/`, flag if >2% pixels differ
 - [ ] **VALI-03**: T2b Claude multimodal analysis — supervisor's Claude session reads screenshots and evaluates visual quality (layout, readability, overlaps) with structured pass/fail per criterion
 - [ ] **VALI-04**: T2c interaction flow testing — multi-step scripted user journeys with DOM + screenshot + timing assertions at each step
-- [ ] **VALI-05**: T4 UAT queue — human-verification items collected in `.ground-control/uat-queue.json` without blocking development
-- [ ] **VALI-06**: T4 desktop notification when UAT queue reaches configurable review threshold
-- [ ] **VALI-07**: T4 failed UAT items auto-create GitHub Issues with structured labels (severity, component, platform)
+- [x] **VALI-05**: T4 UAT queue — human-verification items collected in `.ground-control/uat-queue.json` without blocking development
+- [x] **VALI-06**: T4 desktop notification when UAT queue reaches configurable review threshold
+- [x] **VALI-07**: T4 failed UAT items auto-create GitHub Issues with structured labels (severity, component, platform)
 - [ ] **VALI-08**: `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection based on host project type
 - [ ] **VALI-09**: Cross-platform visual comparison — T2b screenshots from both platforms compared for design principle cohesion (layout structure, spacing ratios, color palette, typography hierarchy), with allowances for platform-native rendering differences (system chrome, font rendering, scrollbars)
 
@@ -269,9 +269,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VALI-02 | Phase 5 | Pending |
 | VALI-03 | Phase 5 | Pending |
 | VALI-04 | Phase 5 | Pending |
-| VALI-05 | Phase 5 | Pending |
-| VALI-06 | Phase 5 | Pending |
-| VALI-07 | Phase 5 | Pending |
+| VALI-05 | Phase 5 | Complete |
+| VALI-06 | Phase 5 | Complete |
+| VALI-07 | Phase 5 | Complete |
 | VALI-08 | Phase 6 | Pending |
 | VALI-09 | Phase 5 | Pending |
 

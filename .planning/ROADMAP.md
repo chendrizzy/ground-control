@@ -113,7 +113,7 @@ Plans:
 - [ ] 05-01-PLAN.md — GitHub Issue templates, triage.sh module, config schemas (FeedbackConfig, ValidationConfig), resolution flow in developer.md
 - [ ] 05-02-PLAN.md — Feedback SDK (@ground-control/feedback): widget with design-system inheritance, headless mode, crash handler
 - [ ] 05-03-PLAN.md — T2 validation framework: visual-diff.ts (pixelmatch), multimodal prompt, validation.sh orchestrator (T2a/T2b/T2c)
-- [ ] 05-04-PLAN.md — T4 UAT queue: uat-queue.sh module, UatItem/UatQueue Zod schemas, threshold notifications, auto-issue creation
+- [x] 05-04-PLAN.md — T4 UAT queue: uat-queue.sh module, UatItem/UatQueue Zod schemas, threshold notifications, auto-issue creation
 - [ ] 05-05-PLAN.md — Integration: wire triage + priority routing into team-lead.sh, connect skills to implementation modules, update test runner
 
 ### Phase 6: CLI & Packaging
@@ -145,5 +145,5 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
 | 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
-| 5. Feedback, Validation & Issue Resolution | 0/5 | Not started | - |
+| 5. Feedback, Validation & Issue Resolution | 1/5 | In Progress|  |
 | 6. CLI & Packaging | 0/3 | Not started | - |
