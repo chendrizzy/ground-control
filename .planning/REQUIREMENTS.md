@@ -100,13 +100,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Skills
 
-- [ ] **SKIL-01**: `/gc:status` shows current cycle state, pending issues, vault health
-- [ ] **SKIL-02**: `/gc:pause` drops `.human-active` lock file, pauses autonomous development
-- [ ] **SKIL-03**: `/gc:resume` removes lock file, resumes autonomous development
-- [ ] **SKIL-04**: `/gc:triage` reads new GitHub Issues and applies structured labels
-- [ ] **SKIL-05**: `/gc:audit` manually triggers cross-platform audit
-- [ ] **SKIL-06**: `/gc:vault-health` runs vault health check and optimization
-- [ ] **SKIL-07**: `/gc:verify` walks human through batched UAT queue items, records pass/fail, creates issues for failures
+- [x] **SKIL-01**: `/gc:status` shows current cycle state, pending issues, vault health
+- [x] **SKIL-02**: `/gc:pause` drops `.human-active` lock file, pauses autonomous development
+- [x] **SKIL-03**: `/gc:resume` removes lock file, resumes autonomous development
+- [x] **SKIL-04**: `/gc:triage` reads new GitHub Issues and applies structured labels
+- [x] **SKIL-05**: `/gc:audit` manually triggers cross-platform audit
+- [x] **SKIL-06**: `/gc:vault-health` runs vault health check and optimization
+- [x] **SKIL-07**: `/gc:verify` walks human through batched UAT queue items, records pass/fail, creates issues for failures
 
 ### Autonomous Validation
 
@@ -221,13 +221,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BOOT-06 | Phase 2 | Complete |
 | BOOT-07 | Phase 2 | Complete |
 | BOOT-08 | Phase 2 | Complete |
-| SKIL-01 | Phase 2 | Pending |
-| SKIL-02 | Phase 2 | Pending |
-| SKIL-03 | Phase 2 | Pending |
-| SKIL-04 | Phase 2 | Pending |
-| SKIL-05 | Phase 2 | Pending |
-| SKIL-06 | Phase 2 | Pending |
-| SKIL-07 | Phase 2 | Pending |
+| SKIL-01 | Phase 2 | Complete |
+| SKIL-02 | Phase 2 | Complete |
+| SKIL-03 | Phase 2 | Complete |
+| SKIL-04 | Phase 2 | Complete |
+| SKIL-05 | Phase 2 | Complete |
+| SKIL-06 | Phase 2 | Complete |
+| SKIL-07 | Phase 2 | Complete |
 | LEAD-13 | Phase 3 | Pending |
 | LOCK-01 | Phase 3 | Pending |
 | LOCK-02 | Phase 3 | Pending |
