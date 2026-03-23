@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { GcConfigSchema, type GcConfig } from "./schema.js";
 
-const VALID_SECTIONS = ["supervisor", "human_detection", "notifications", "team_lead", "bootstrap"] as const;
+const VALID_SECTIONS = ["supervisor", "human_detection", "notifications", "team_lead", "bootstrap", "lock", "audit"] as const;
 type SectionName = (typeof VALID_SECTIONS)[number];
 
 /**
@@ -41,6 +41,10 @@ function getSectionData(
       return config.team_lead;
     case "bootstrap":
       return config.bootstrap;
+    case "lock":
+      return config.lock;
+    case "audit":
+      return config.audit;
   }
 }
 

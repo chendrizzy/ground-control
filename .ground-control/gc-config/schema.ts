@@ -83,6 +83,45 @@ export const BootstrapConfigSchema = z.object({
 export type BootstrapConfig = z.infer<typeof BootstrapConfigSchema>;
 
 /**
+ * Lock file schema.
+ * Validates the contents of .planning/shared-lock.json.
+ * Per D-02: { owner, type, created, ttl_minutes, files, reason }
+ */
+export const LockFileSchema = z.object({
+  owner: z.string().min(1),
+  type: z.enum(["autonomous", "human"]),
+  created: z.string().datetime(),
+  ttl_minutes: z.number().min(1),
+  files: z.array(z.string()),
+  reason: z.string(),
+});
+
+export type LockFile = z.infer<typeof LockFileSchema>;
+
+/**
+ * Lock configuration schema.
+ * Configurable TTL values for the shared code lock protocol.
+ * Per D-04: autonomous=15min, human=4h, inactivity=10min defaults.
+ */
+export const LockConfigSchema = z.object({
+  autonomous_ttl_minutes: z.number().min(5).default(15),
+  human_ttl_minutes: z.number().min(30).default(240),
+  inactivity_timeout_minutes: z.number().min(5).default(10),
+});
+
+export type LockConfig = z.infer<typeof LockConfigSchema>;
+
+/**
+ * Audit configuration schema.
+ * Controls cross-platform audit behavior.
+ */
+export const AuditConfigSchema = z.object({
+  max_commits_per_audit: z.number().min(1).default(50),
+});
+
+export type AuditConfig = z.infer<typeof AuditConfigSchema>;
+
+/**
  * Top-level gc.config.json schema.
  * Maps config file sections to their respective schemas.
  *
@@ -96,6 +135,8 @@ export const GcConfigSchema = z
     notifications: NotificationSchema.default({}),
     team_lead: TeamLeadConfigSchema.default({}),
     bootstrap: BootstrapConfigSchema.default({}),
+    lock: LockConfigSchema.default({}),
+    audit: AuditConfigSchema.default({}),
   })
   .default({});
 
