@@ -2,13 +2,14 @@ import { Command } from 'commander';
 import fsExtra from 'fs-extra';
 import pc from 'picocolors';
 import { join } from 'node:path';
-import { detectPlatform, detectMainBranch } from '../detect.js';
+import { detectPlatform, detectMainBranch, detectObsidianVault, createObsidianSymlink } from '../detect.js';
 import {
   scaffoldGroundControl,
   scaffoldGitHub,
   scaffoldKnowledge,
   generateConfig,
 } from '../scaffold.js';
+import { createGitHubLabels, generateCIWorkflow, generatePRTemplate } from '../github-setup.js';
 
 export const initCommand = new Command('init')
   .description('Initialize Ground Control in a repository')
@@ -34,20 +35,48 @@ export const initCommand = new Command('init')
     // Scaffold directories
     try {
       scaffoldGroundControl(cwd);
-      console.log(pc.green('  ✓ .ground-control/ created'));
+      console.log(pc.green('  + .ground-control/ created'));
 
       scaffoldGitHub(cwd);
-      console.log(pc.green('  ✓ .github/ISSUE_TEMPLATE/ created'));
+      console.log(pc.green('  + .github/ISSUE_TEMPLATE/ created'));
 
       scaffoldKnowledge(cwd);
-      console.log(pc.green('  ✓ .knowledge/ created'));
+      console.log(pc.green('  + .knowledge/ created'));
 
       generateConfig(cwd, platform, mainBranch);
-      console.log(pc.green('  ✓ gc.config.json generated'));
+      console.log(pc.green('  + gc.config.json generated'));
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error(pc.red(`Failed to initialize Ground Control: ${message}`));
       process.exit(1);
+    }
+
+    // Generate CI workflow and PR template
+    console.log(pc.cyan('  Generating CI workflow...'));
+    generateCIWorkflow(cwd, mainBranch);
+    console.log(`  ${pc.green('+')} .github/workflows/ (CI validation)`);
+
+    console.log(pc.cyan('  Generating PR template...'));
+    generatePRTemplate(cwd);
+    console.log(`  ${pc.green('+')} .github/pull_request_template.md`);
+
+    // Obsidian vault detection
+    if (!opts.skipObsidian) {
+      console.log(pc.cyan('  Detecting Obsidian vault...'));
+      const vaultPath = await detectObsidianVault();
+      if (vaultPath) {
+        console.log(`  Vault found: ${pc.green(vaultPath)}`);
+        createObsidianSymlink(vaultPath, join(cwd, '.knowledge'));
+        console.log(`  ${pc.green('+')} Obsidian symlink created`);
+      } else {
+        console.log(pc.yellow('  No Obsidian vault detected. Symlink skipped.'));
+      }
+    }
+
+    // GitHub label creation
+    if (!opts.skipLabels) {
+      console.log(pc.cyan('  Setting up GitHub labels...'));
+      await createGitHubLabels();
     }
 
     // Summary
@@ -61,11 +90,5 @@ export const initCommand = new Command('init')
     // Flags reserved for future plans
     if (opts.tests) {
       // Plan 03 implements test scaffolding
-    }
-    if (!opts.skipLabels) {
-      // Plan 02 implements GitHub label creation
-    }
-    if (!opts.skipObsidian) {
-      // Plan 02 implements Obsidian vault detection
     }
   });

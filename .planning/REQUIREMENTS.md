@@ -122,12 +122,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### CLI & Packaging
 
-- [ ] **CLI-01**: `gc init` scaffolds `.ground-control/`, `.github/`, `.knowledge/`, config into any repo
-- [ ] **CLI-02**: Auto-detects platform from OS, main branch from git
+- [x] **CLI-01**: `gc init` scaffolds `.ground-control/`, `.github/`, `.knowledge/`, config into any repo
+- [x] **CLI-02**: Auto-detects platform from OS, main branch from git
 - [ ] **CLI-03**: Auto-detects Obsidian vault location (priority list: obsidian.json, platform-specific paths, fallback prompt)
 - [ ] **CLI-04**: Creates symlink from Obsidian vault directory to repo's `.knowledge/` (git owns data)
 - [ ] **CLI-05**: Sets up GitHub labels: platform:windows, platform:macos, audit, severity:P0-P3
-- [ ] **CLI-06**: Generates `gc.config.json` central configuration with sensible defaults
+- [x] **CLI-06**: Generates `gc.config.json` central configuration with sensible defaults
 - [ ] **CLI-07**: GitHub Actions CI template for platform-aware validation
 - [ ] **CLI-08**: PR template with platform scope checklist
 
@@ -257,12 +257,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FEED-08 | Phase 5 | Complete |
 | FEED-09 | Phase 5 | Complete |
 | FEED-10 | Phase 5 | Complete |
-| CLI-01 | Phase 6 | Pending |
-| CLI-02 | Phase 6 | Pending |
+| CLI-01 | Phase 6 | Complete |
+| CLI-02 | Phase 6 | Complete |
 | CLI-03 | Phase 6 | Pending |
 | CLI-04 | Phase 6 | Pending |
 | CLI-05 | Phase 6 | Pending |
-| CLI-06 | Phase 6 | Pending |
+| CLI-06 | Phase 6 | Complete |
 | CLI-07 | Phase 6 | Pending |
 | CLI-08 | Phase 6 | Pending |
 | VALI-01 | Phase 5 | Pending |

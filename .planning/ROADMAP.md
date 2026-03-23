@@ -129,7 +129,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 06-01-PLAN.md — CLI framework (Commander.js, tsup build) + gc init core scaffolding (.ground-control/, .github/, .knowledge/, gc.config.json)
+- [x] 06-01-PLAN.md — CLI framework (Commander.js, tsup build) + gc init core scaffolding (.ground-control/, .github/, .knowledge/, gc.config.json)
 - [ ] 06-02-PLAN.md — Obsidian vault detection + symlink, GitHub labels via gh CLI, CI workflow + PR template generation
 - [ ] 06-03-PLAN.md — gc init --tests scaffolding (project type detection, Playwright/vitest templates) + CLI unit tests
 
