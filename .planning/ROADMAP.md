@@ -146,7 +146,7 @@ Plans:
 
 Plans:
 - [ ] 07-01-PLAN.md — Scaffold manifest extraction + validation test (INT-01), unified integration test runner (INT-02)
-- [ ] 07-02-PLAN.md — Runtime dependency fix (pixelmatch/pngjs), build pipeline verification, dependency audit test
+- [x] 07-02-PLAN.md — Runtime dependency fix (pixelmatch/pngjs), build pipeline verification, dependency audit test
 
 ## Progress
 
@@ -162,4 +162,4 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
 | 5. Feedback, Validation & Issue Resolution | 5/5 | Complete   | 2026-03-23 |
 | 6. CLI & Packaging | 3/3 | Complete   | 2026-03-23 |
-| 7. Build Validation & Integration Hardening | 0/2 | Not started | - |
+| 7. Build Validation & Integration Hardening | 1/2 | In Progress | - |
