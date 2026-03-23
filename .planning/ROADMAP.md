@@ -49,12 +49,14 @@ Plans:
   3. Device manifest protocol detects Solo/Pending Partner/Collaborative modes and transitions automatically when a new device manifest appears via git sync
   4. `/gc:status`, `/gc:pause`, `/gc:resume`, `/gc:triage`, `/gc:audit`, and `/gc:vault-health` skills work correctly from the user's CLI
   5. Session generates a human-readable activity log summarizing what the team lead and teammates accomplished
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Device bootstrap: Zod schemas for manifests, mode-detect.sh (Solo/Pending/Collaborative), TDD
+- [ ] 02-02-PLAN.md — Team lead protocol.md behavior contract and team-lead.sh launcher script
+- [ ] 02-03-PLAN.md — Teammate prompts: developer.md, auditor.md, researcher.md role definitions
+- [ ] 02-04-PLAN.md — Supervisor integration: wire team lead + mode detection into supervisor.sh main loop
+- [ ] 02-05-PLAN.md — GC skills: all 7 /gc:* skill files with Claude Code discovery symlinks
 
 ### Phase 3: Lock Protocol & Cross-Audit
 **Goal**: Safe multi-device collaboration where shared code is protected by a lock protocol and cross-platform auditing catches platform-specific issues
@@ -137,7 +139,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
-| 2. Team Lead & Agent Spawning | 0/3 | Not started | - |
+| 2. Team Lead & Agent Spawning | 0/5 | Not started | - |
 | 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
 | 4. Knowledge Vault | 0/2 | Not started | - |
 | 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
