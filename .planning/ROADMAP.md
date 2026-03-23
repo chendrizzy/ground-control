@@ -73,7 +73,7 @@ Plans:
 > **DOGFOODING CHECKPOINT**: After Phase 3, Ground Control can manage its own Phase 4–6 development. This is a natural human review gate before transitioning to self-managed build.
 
 Plans:
-- [ ] 03-01-PLAN.md — Lock module: Zod schemas (LockFileSchema, LockConfigSchema), lock.sh bash module, unit + integration tests
+- [x] 03-01-PLAN.md — Lock module: Zod schemas (LockFileSchema, LockConfigSchema), lock.sh bash module, unit + integration tests
 - [x] 03-02-PLAN.md — Audit tracking: audit-track.sh marker module, auditor.md cross-audit protocol + design cohesion evaluation
 - [ ] 03-03-PLAN.md — Integration: wire lock.sh + audit-track.sh into supervisor.sh, team-lead.sh, protocol.md, developer.md
 
@@ -141,7 +141,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 |-------|----------------|--------|-----------|
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
-| 3. Lock Protocol & Cross-Audit | 0/3 | Not started | - |
+| 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
 | 4. Knowledge Vault | 0/2 | Not started | - |
 | 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
 | 6. CLI & Packaging | 0/3 | Not started | - |

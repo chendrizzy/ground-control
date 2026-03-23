@@ -63,15 +63,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Shared Code Lock Protocol
 
-- [ ] **LOCK-01**: Lock file at `.planning/shared-lock.json` tracked by git
-- [ ] **LOCK-02**: Lock schema includes owner, type, created timestamp, TTL, files list, reason
-- [ ] **LOCK-03**: Priority hierarchy: P1 human (absolute) > P2 this device > P3 other device > P4 open
-- [ ] **LOCK-04**: Human lock uses 4-hour TTL; autonomous lock uses 15-minute TTL
-- [ ] **LOCK-05**: Lock older than TTL auto-expires (self-healing)
-- [ ] **LOCK-06**: Lock with no commits for 10 minutes auto-expires
-- [ ] **LOCK-07**: Race conditions resolved by git push (second pusher fails, retries next cycle)
-- [ ] **LOCK-08**: Lock module is parameterized by platform — swapping label produces identical behavior (symmetry guarantee)
-- [ ] **LOCK-09**: Lock activates only in Collaborative mode (disabled in Solo mode)
+- [x] **LOCK-01**: Lock file at `.planning/shared-lock.json` tracked by git
+- [x] **LOCK-02**: Lock schema includes owner, type, created timestamp, TTL, files list, reason
+- [x] **LOCK-03**: Priority hierarchy: P1 human (absolute) > P2 this device > P3 other device > P4 open
+- [x] **LOCK-04**: Human lock uses 4-hour TTL; autonomous lock uses 15-minute TTL
+- [x] **LOCK-05**: Lock older than TTL auto-expires (self-healing)
+- [x] **LOCK-06**: Lock with no commits for 10 minutes auto-expires
+- [x] **LOCK-07**: Race conditions resolved by git push (second pusher fails, retries next cycle)
+- [x] **LOCK-08**: Lock module is parameterized by platform — swapping label produces identical behavior (symmetry guarantee)
+- [x] **LOCK-09**: Lock activates only in Collaborative mode (disabled in Solo mode)
 
 ### Knowledge Vault
 
@@ -229,15 +229,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SKIL-06 | Phase 2 | Complete |
 | SKIL-07 | Phase 2 | Complete |
 | LEAD-13 | Phase 3 | Complete |
-| LOCK-01 | Phase 3 | Pending |
-| LOCK-02 | Phase 3 | Pending |
-| LOCK-03 | Phase 3 | Pending |
-| LOCK-04 | Phase 3 | Pending |
-| LOCK-05 | Phase 3 | Pending |
-| LOCK-06 | Phase 3 | Pending |
-| LOCK-07 | Phase 3 | Pending |
-| LOCK-08 | Phase 3 | Pending |
-| LOCK-09 | Phase 3 | Pending |
+| LOCK-01 | Phase 3 | Complete |
+| LOCK-02 | Phase 3 | Complete |
+| LOCK-03 | Phase 3 | Complete |
+| LOCK-04 | Phase 3 | Complete |
+| LOCK-05 | Phase 3 | Complete |
+| LOCK-06 | Phase 3 | Complete |
+| LOCK-07 | Phase 3 | Complete |
+| LOCK-08 | Phase 3 | Complete |
+| LOCK-09 | Phase 3 | Complete |
 | VAULT-01 | Phase 4 | Pending |
 | VAULT-02 | Phase 4 | Pending |
 | VAULT-03 | Phase 4 | Pending |
