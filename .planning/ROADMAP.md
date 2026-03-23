@@ -13,7 +13,7 @@ Ground Control delivers autonomous multi-platform development orchestration in 6
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Supervisor & Human Detection** - Bash infrastructure: process lifecycle, git sync, health monitoring, human activity state machine (completed 2026-03-22)
-- [ ] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills
+- [x] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills (completed 2026-03-23)
 - [ ] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT**
 - [ ] **Phase 4: Knowledge Vault** - Self-optimizing knowledge system: vault structure, researcher implementation, Obsidian integration
 - [ ] **Phase 5: Feedback, Validation & Issue Resolution** - Production pipeline: feedback SDK, crash reports, autonomous triage, priority routing + T2 autonomous validation framework (behavioral, visual, interaction) and T4 human-gated UAT queue
@@ -55,7 +55,7 @@ Plans:
 - [x] 02-01-PLAN.md — Device bootstrap: Zod schemas for manifests, mode-detect.sh (Solo/Pending/Collaborative), TDD
 - [x] 02-02-PLAN.md — Team lead protocol.md behavior contract and team-lead.sh launcher script
 - [x] 02-03-PLAN.md — Teammate prompts: developer.md, auditor.md, researcher.md role definitions
-- [ ] 02-04-PLAN.md — Supervisor integration: wire team lead + mode detection into supervisor.sh main loop
+- [x] 02-04-PLAN.md — Supervisor integration: wire team lead + mode detection into supervisor.sh main loop
 - [x] 02-05-PLAN.md — GC skills: all 7 /gc:* skill files with Claude Code discovery symlinks
 
 ### Phase 3: Lock Protocol & Cross-Audit
@@ -139,7 +139,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
-| 2. Team Lead & Agent Spawning | 0/5 | Not started | - |
+| 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
 | 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
 | 4. Knowledge Vault | 0/2 | Not started | - |
 | 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
