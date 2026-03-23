@@ -117,7 +117,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **VALI-05**: T4 UAT queue — human-verification items collected in `.ground-control/uat-queue.json` without blocking development
 - [x] **VALI-06**: T4 desktop notification when UAT queue reaches configurable review threshold
 - [x] **VALI-07**: T4 failed UAT items auto-create GitHub Issues with structured labels (severity, component, platform)
-- [ ] **VALI-08**: `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection based on host project type
+- [x] **VALI-08**: `gc init --tests` generates starter test suite with Playwright/tauri-driver auto-detection based on host project type
 - [ ] **VALI-09**: Cross-platform visual comparison — T2b screenshots from both platforms compared for design principle cohesion (layout structure, spacing ratios, color palette, typography hierarchy), with allowances for platform-native rendering differences (system chrome, font rendering, scrollbars)
 
 ### CLI & Packaging
@@ -272,7 +272,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VALI-05 | Phase 5 | Complete |
 | VALI-06 | Phase 5 | Complete |
 | VALI-07 | Phase 5 | Complete |
-| VALI-08 | Phase 6 | Pending |
+| VALI-08 | Phase 6 | Complete |
 | VALI-09 | Phase 5 | Pending |
 
 **Coverage:**
