@@ -29,6 +29,8 @@ source "$SCRIPT_DIR/notify.sh"
 source "$SCRIPT_DIR/sync.sh"
 source "$SCRIPT_DIR/human-detect.sh"
 source "$SCRIPT_DIR/health.sh"
+source "$SCRIPT_DIR/mode-detect.sh"
+source "$SCRIPT_DIR/team-lead.sh"
 
 # ══════════════════════════════════════════════════════════════
 # PARSE CLI FLAGS
@@ -57,6 +59,9 @@ CYCLE_COUNT=0
 
 preflight() {
   gc_ensure_dirs
+
+  # Ensure device manifest exists (per BOOT-01)
+  write_manifest
 
   local missing=()
   command -v git >/dev/null || missing+=(git)
@@ -190,6 +195,11 @@ run_cycle() {
     return 0
   fi
 
+  # Step 2.5: Detect operational mode
+  local current_mode
+  current_mode=$(detect_mode_transition)
+  gc_log INFO "supervisor" "Mode: $current_mode"
+
   # Step 3: Human detection (per D-15: main gate before session launch)
   local human_state
   human_state=$(detect_human_activity)
@@ -208,14 +218,20 @@ run_cycle() {
         return 0
       fi
 
-      # Launch development session
-      local dev_prompt="Read ./CLAUDE.md and .planning/STATE.md. Read .planning/ROADMAP.md for current phase. Execute one phase of GSD autonomous development. Commit each logical unit. When done or context is large, stop and summarize."
-      launch_session "$dev_prompt"
-      wait_for_session
+      # Launch team lead session (per D-01, D-02)
+      gc_log INFO "supervisor" "Launching team lead in $current_mode mode"
+      launch_team_lead "$current_mode"
+      local tl_exit=$?
       session_ran=true
 
+      # Check team lead results
+      check_team_lead_results
+      if [ $tl_exit -ne 0 ]; then
+        gc_log WARN "supervisor" "Team lead exited with code $tl_exit"
+      fi
+
       # Handle session exit (per D-16: recheck before push)
-      local session_exit=$?
+      local session_exit=$tl_exit
       local exit_result
       exit_result=$(handle_session_exit "$session_exit" "")
       gc_log INFO "supervisor" "Session exit handling: $exit_result"

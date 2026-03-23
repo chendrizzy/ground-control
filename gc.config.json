@@ -10,5 +10,16 @@
   },
   "notifications": {
     "enabled": true
+  },
+  "team_lead": {
+    "developer_timeout_seconds": 900,
+    "auditor_timeout_seconds": 300,
+    "researcher_timeout_seconds": 300,
+    "developer_max_turns": 200,
+    "auditor_max_turns": 50,
+    "researcher_max_turns": 50
+  },
+  "bootstrap": {
+    "mode": "solo"
   }
 }
