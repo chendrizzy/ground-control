@@ -90,8 +90,8 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md — vault.sh core module (init, create, read/write, wikilinks) + VaultConfigSchema + integration and unit tests
-- [ ] 04-02-PLAN.md — vault.sh lifecycle/meta functions (flag, archive, validate, refs, index, health, evolution) + extended tests
-- [ ] 04-03-PLAN.md — Researcher prompt extension with vault.sh operations + /gc:vault-health skill wiring
+- [x] 04-02-PLAN.md — vault.sh lifecycle/meta functions (flag, archive, validate, refs, index, health, evolution) + extended tests
+- [x] 04-03-PLAN.md — Researcher prompt extension with vault.sh operations + /gc:vault-health skill wiring
 
 ### Phase 5: Feedback, Validation & Issue Resolution
 **Goal**: A complete feedback-to-fix pipeline with autonomous validation: users report issues (GitHub, in-app widget, crash reports), the system triages and prioritizes autonomously, T2 validation catches regressions before humans see them, and T4 UAT queues batch subjective reviews efficiently

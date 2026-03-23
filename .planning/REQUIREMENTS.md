@@ -79,7 +79,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **VAULT-02**: Entry schema uses YAML frontmatter (type, status, confidence, source, dates, reference_count, tags)
 - [ ] **VAULT-03**: Self-optimization lifecycle: active -> validated (3+ refs), active -> flagged (30 days stale), flagged -> archived (90 days)
 - [x] **VAULT-04**: Researcher creates new patterns from audit findings and dev commits
-- [ ] **VAULT-05**: Researcher flags stale entries and updates reference counts
+- [x] **VAULT-05**: Researcher flags stale entries and updates reference counts
 - [x] **VAULT-06**: Vault uses wikilinks (`[[entry-name]]`) for Obsidian-compatible cross-references
 - [ ] **VAULT-07**: `_meta/index.md` auto-generated vault index
 - [ ] **VAULT-08**: `_meta/health.md` tracks staleness metrics and reference counts
@@ -242,7 +242,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VAULT-02 | Phase 4 | Complete |
 | VAULT-03 | Phase 4 | Pending |
 | VAULT-04 | Phase 4 | Complete |
-| VAULT-05 | Phase 4 | Pending |
+| VAULT-05 | Phase 4 | Complete |
 | VAULT-06 | Phase 4 | Complete |
 | VAULT-07 | Phase 4 | Pending |
 | VAULT-08 | Phase 4 | Pending |
