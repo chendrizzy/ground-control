@@ -14,10 +14,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Supervisor & Human Detection** - Bash infrastructure: process lifecycle, git sync, health monitoring, human activity state machine (completed 2026-03-22)
 - [x] **Phase 2: Team Lead & Agent Spawning** - Intelligence layer: team lead protocol, teammate spawning, device bootstrap, GC skills (completed 2026-03-23)
-- [ ] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT**
+- [x] **Phase 3: Lock Protocol & Cross-Audit** - Multi-device coordination: shared code lock, cross-platform auditing — **DOGFOODING CHECKPOINT** (completed 2026-03-23)
 - [x] **Phase 4: Knowledge Vault** - Self-optimizing knowledge system: vault structure, researcher implementation, Obsidian integration (completed 2026-03-23)
 - [x] **Phase 5: Feedback, Validation & Issue Resolution** - Production pipeline: feedback SDK, crash reports, autonomous triage, priority routing + T2 autonomous validation framework (behavioral, visual, interaction) and T4 human-gated UAT queue (completed 2026-03-23)
-- [ ] **Phase 6: CLI & Packaging** - Scaffolding tool: `gc init`, auto-detection, GitHub setup, configuration generation, test scaffolding (`gc init --tests`)
+- [x] **Phase 6: CLI & Packaging** - Scaffolding tool: `gc init`, auto-detection, GitHub setup, configuration generation, test scaffolding (`gc init --tests`) (completed 2026-03-23)
 
 ## Phase Details
 
@@ -143,7 +143,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 |-------|----------------|--------|-----------|
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
-| 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
+| 3. Lock Protocol & Cross-Audit | 3/3 | Complete   | 2026-03-23 |
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
 | 5. Feedback, Validation & Issue Resolution | 5/5 | Complete   | 2026-03-23 |
-| 6. CLI & Packaging | 2/3 | In Progress|  |
+| 6. CLI & Packaging | 3/3 | Complete   | 2026-03-23 |
