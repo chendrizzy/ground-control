@@ -10,6 +10,7 @@ import {
   generateConfig,
 } from '../scaffold.js';
 import { createGitHubLabels, generateCIWorkflow, generatePRTemplate } from '../github-setup.js';
+import { scaffoldTests } from '../test-scaffold.js';
 
 export const initCommand = new Command('init')
   .description('Initialize Ground Control in a repository')
@@ -87,8 +88,10 @@ export const initCommand = new Command('init')
     console.log('');
     console.log(`Run ${pc.cyan('gc start')} to begin autonomous development.`);
 
-    // Flags reserved for future plans
+    // Test scaffolding
     if (opts.tests) {
-      // Plan 03 implements test scaffolding
+      console.log(pc.cyan('  Generating test scaffold...'));
+      scaffoldTests(cwd, platform);
+      console.log(`  ${pc.green('+')} Test scaffold generated`);
     }
   });
