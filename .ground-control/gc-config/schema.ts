@@ -40,6 +40,49 @@ export const NotificationSchema = z.object({
 export type NotificationConfig = z.infer<typeof NotificationSchema>;
 
 /**
+ * Device manifest schema.
+ * Each device writes a manifest to .ground-control/devices/{platform}.json
+ * during bootstrap. Used for mode detection (Solo/Pending/Collaborative).
+ * Per D-16: { platform, hostname, initialized, gc_version, dev_branch, status }
+ */
+export const DeviceManifestSchema = z.object({
+  platform: z.enum(["windows", "macos", "linux"]),
+  hostname: z.string().min(1),
+  initialized: z.string().datetime(),
+  gc_version: z.string(),
+  dev_branch: z.string(),
+  status: z.enum(["ready", "offline"]).default("ready"),
+});
+
+export type DeviceManifest = z.infer<typeof DeviceManifestSchema>;
+
+/**
+ * Team lead configuration.
+ * Controls timeout and max turn limits for each teammate type.
+ */
+export const TeamLeadConfigSchema = z.object({
+  developer_timeout_seconds: z.number().min(60).default(900),
+  auditor_timeout_seconds: z.number().min(60).default(300),
+  researcher_timeout_seconds: z.number().min(60).default(300),
+  developer_max_turns: z.number().min(10).default(200),
+  auditor_max_turns: z.number().min(5).default(50),
+  researcher_max_turns: z.number().min(5).default(50),
+});
+
+export type TeamLeadConfig = z.infer<typeof TeamLeadConfigSchema>;
+
+/**
+ * Bootstrap configuration.
+ * Controls operational mode detection.
+ * Per D-17/D-18/D-19/D-20: Solo, Pending, Collaborative modes.
+ */
+export const BootstrapConfigSchema = z.object({
+  mode: z.enum(["solo", "pending", "collaborative"]).default("solo"),
+});
+
+export type BootstrapConfig = z.infer<typeof BootstrapConfigSchema>;
+
+/**
  * Top-level gc.config.json schema.
  * Maps config file sections to their respective schemas.
  *
@@ -51,6 +94,8 @@ export const GcConfigSchema = z
     session: SupervisorSchema.default({}),
     human_detection: HumanDetectionSchema.default({}),
     notifications: NotificationSchema.default({}),
+    team_lead: TeamLeadConfigSchema.default({}),
+    bootstrap: BootstrapConfigSchema.default({}),
   })
   .default({});
 
