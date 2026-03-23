@@ -122,6 +122,20 @@ export const AuditConfigSchema = z.object({
 export type AuditConfig = z.infer<typeof AuditConfigSchema>;
 
 /**
+ * Knowledge vault configuration.
+ * Controls staleness thresholds, archival timing, and restructure triggers.
+ * Per D-15, D-17: configurable vault lifecycle parameters.
+ */
+export const VaultConfigSchema = z.object({
+  enabled: z.boolean().default(true),
+  stale_days: z.number().min(1).default(30),
+  archive_days: z.number().min(1).default(90),
+  restructure_threshold: z.number().min(2).default(5),
+});
+
+export type VaultConfig = z.infer<typeof VaultConfigSchema>;
+
+/**
  * Top-level gc.config.json schema.
  * Maps config file sections to their respective schemas.
  *
@@ -137,6 +151,7 @@ export const GcConfigSchema = z
     bootstrap: BootstrapConfigSchema.default({}),
     lock: LockConfigSchema.default({}),
     audit: AuditConfigSchema.default({}),
+    vault: VaultConfigSchema.default({}),
   })
   .default({});
 
