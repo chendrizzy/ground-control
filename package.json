@@ -6,6 +6,10 @@
   "bin": {
     "gc": "./dist/cli.js"
   },
+  "files": [
+    "dist",
+    "scaffold"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsx src/cli/index.ts",
