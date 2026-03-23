@@ -130,7 +130,7 @@ Plans:
 
 Plans:
 - [x] 06-01-PLAN.md — CLI framework (Commander.js, tsup build) + gc init core scaffolding (.ground-control/, .github/, .knowledge/, gc.config.json)
-- [ ] 06-02-PLAN.md — Obsidian vault detection + symlink, GitHub labels via gh CLI, CI workflow + PR template generation
+- [x] 06-02-PLAN.md — Obsidian vault detection + symlink, GitHub labels via gh CLI, CI workflow + PR template generation
 - [ ] 06-03-PLAN.md — gc init --tests scaffolding (project type detection, Playwright/vitest templates) + CLI unit tests
 
 ## Progress
@@ -146,4 +146,4 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
 | 5. Feedback, Validation & Issue Resolution | 5/5 | Complete   | 2026-03-23 |
-| 6. CLI & Packaging | 0/3 | Not started | - |
+| 6. CLI & Packaging | 2/3 | In Progress|  |
