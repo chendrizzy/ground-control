@@ -133,6 +133,20 @@ Plans:
 - [x] 06-02-PLAN.md — Obsidian vault detection + symlink, GitHub labels via gh CLI, CI workflow + PR template generation
 - [x] 06-03-PLAN.md — gc init --tests scaffolding (project type detection, Playwright/vitest templates) + CLI unit tests
 
+### Phase 7: Build Validation & Integration Hardening
+**Goal**: Close audit gaps — validate gc init file manifest, harden test runner coverage, verify build pipeline, and audit runtime dependencies
+**Depends on**: Phase 6
+**Gap Closure**: Closes INT-01, INT-02, supervisor E2E flow gap from v1.0 audit
+**Success Criteria** (what must be TRUE):
+  1. gc init copies a validated manifest of all .ground-control/ files — test verifies no file is missing
+  2. tests/integration/run-all.sh discovers all test files without manual EXPLICIT_TESTS maintenance
+  3. npm run build produces working gc CLI binary, npx vitest run passes all unit tests
+  4. Runtime dependencies (pixelmatch, pngjs) correctly categorized in package.json
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+
 ## Progress
 
 **Execution Order:**
@@ -147,3 +161,4 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 4. Knowledge Vault | 3/3 | Complete   | 2026-03-23 |
 | 5. Feedback, Validation & Issue Resolution | 5/5 | Complete   | 2026-03-23 |
 | 6. CLI & Packaging | 3/3 | Complete   | 2026-03-23 |
+| 7. Build Validation & Integration Hardening | 0/1 | Not started | - |
