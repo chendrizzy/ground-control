@@ -61,3 +61,20 @@ Walk through the UAT (User Acceptance Testing) queue items interactively. Presen
 
 4. **Summary:**
    Report: "{N} items reviewed: {passed} passed, {failed} failed, {skipped} skipped"
+
+## Implementation
+
+This skill's queue operations are backed by `.ground-control/scripts/uat-queue.sh`. The module provides:
+- `gc_uat_init` -- initialize or recover the queue file
+- `gc_uat_list` -- list items (optionally filtered by status)
+- `gc_uat_update` -- update item status (passed/failed) with optional failure reason
+- `gc_uat_create_issues` -- auto-create GitHub Issues for failed items
+- `gc_uat_clear_completed` -- remove passed items from queue
+
+To use from bash:
+```bash
+source .ground-control/scripts/uat-queue.sh
+gc_uat_list "pending"
+```
+
+The queue file is located at `.ground-control/uat-queue.json`.

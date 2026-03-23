@@ -44,3 +44,18 @@ Read open GitHub Issues that have not yet been triaged (no severity label), clas
 
 3. **Summary:**
    Report: "Triaged {N} issues: {breakdown by severity}"
+
+## Implementation
+
+This skill's logic is backed by `.ground-control/scripts/triage.sh`. The module provides:
+- `gc_list_untriaged` -- list issues without severity labels
+- `gc_classify_issue` -- use Claude to classify severity/component/platform
+- `gc_triage_issue` -- apply labels and post acknowledgment comment
+- `gc_run_triage` -- orchestrate full triage pass
+- `gc_get_priority_issues` -- query issues by severity for priority routing
+
+To use from bash:
+```bash
+source .ground-control/scripts/triage.sh
+gc_run_triage
+```

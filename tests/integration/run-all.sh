@@ -17,12 +17,6 @@ shopt -s nullglob
 TEST_FILES=("$SCRIPT_DIR"/*.test.sh)
 shopt -u nullglob
 
-if [ ${#TEST_FILES[@]} -eq 0 ]; then
-  echo "No integration test files found."
-  echo "Integration test runner ready"
-  exit 0
-fi
-
 for test_file in "${TEST_FILES[@]}"; do
   test_name="$(basename "$test_file")"
   echo "--- Running: $test_name ---"
@@ -39,11 +33,14 @@ for test_file in "${TEST_FILES[@]}"; do
 done
 
 # Explicitly-listed test scripts (test-*.sh naming convention)
+# Tests include: test-triage.sh, test-uat-queue.sh, test-validation.sh (Phase 5)
 EXPLICIT_TESTS=(
   "$SCRIPT_DIR/test-audit-track.sh"
   "$SCRIPT_DIR/test-lock.sh"
   "$SCRIPT_DIR/test-vault.sh"
   "$SCRIPT_DIR/test-triage.sh"
+  "$SCRIPT_DIR/test-uat-queue.sh"
+  "$SCRIPT_DIR/test-validation.sh"
 )
 
 for test_file in "${EXPLICIT_TESTS[@]}"; do
