@@ -89,7 +89,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — vault.sh core module (init, create, read/write, wikilinks) + VaultConfigSchema + integration and unit tests
+- [x] 04-01-PLAN.md — vault.sh core module (init, create, read/write, wikilinks) + VaultConfigSchema + integration and unit tests
 - [ ] 04-02-PLAN.md — vault.sh lifecycle/meta functions (flag, archive, validate, refs, index, health, evolution) + extended tests
 - [ ] 04-03-PLAN.md — Researcher prompt extension with vault.sh operations + /gc:vault-health skill wiring
 
@@ -143,6 +143,6 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
 | 3. Lock Protocol & Cross-Audit | 2/3 | In Progress|  |
-| 4. Knowledge Vault | 0/3 | Not started | - |
+| 4. Knowledge Vault | 1/3 | In Progress|  |
 | 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
 | 6. CLI & Packaging | 0/3 | Not started | - |
