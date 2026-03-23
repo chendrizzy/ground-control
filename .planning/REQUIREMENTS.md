@@ -52,14 +52,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Bootstrap & Device Coordination
 
-- [ ] **BOOT-01**: `gc init` writes device manifest to `.ground-control/devices/{platform}.json`
-- [ ] **BOOT-02**: Device manifest includes platform, hostname, initialized timestamp, gc_version, dev_branch, status
-- [ ] **BOOT-03**: Supervisor reads device manifests at cycle start to determine operational mode
-- [ ] **BOOT-04**: Solo mode — only this device's manifest exists; audit skipped, lock disabled
-- [ ] **BOOT-05**: Pending partner mode — this device ready, partner not yet; dev runs, sync watches for manifests
-- [ ] **BOOT-06**: Collaborative mode — 2+ manifests with status:ready; full cycle (dev + audit + sync + lock + vault)
-- [ ] **BOOT-07**: Solo -> Collaborative transition is automatic on next sync when new manifest detected
-- [ ] **BOOT-08**: Desktop notification on mode transitions ("Partner device detected", "Partner offline")
+- [x] **BOOT-01**: `gc init` writes device manifest to `.ground-control/devices/{platform}.json`
+- [x] **BOOT-02**: Device manifest includes platform, hostname, initialized timestamp, gc_version, dev_branch, status
+- [x] **BOOT-03**: Supervisor reads device manifests at cycle start to determine operational mode
+- [x] **BOOT-04**: Solo mode — only this device's manifest exists; audit skipped, lock disabled
+- [x] **BOOT-05**: Pending partner mode — this device ready, partner not yet; dev runs, sync watches for manifests
+- [x] **BOOT-06**: Collaborative mode — 2+ manifests with status:ready; full cycle (dev + audit + sync + lock + vault)
+- [x] **BOOT-07**: Solo -> Collaborative transition is automatic on next sync when new manifest detected
+- [x] **BOOT-08**: Desktop notification on mode transitions ("Partner device detected", "Partner offline")
 
 ### Shared Code Lock Protocol
 
@@ -213,14 +213,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LEAD-10 | Phase 2 | Complete |
 | LEAD-11 | Phase 2 | Complete |
 | LEAD-12 | Phase 2 | Complete |
-| BOOT-01 | Phase 2 | Pending |
-| BOOT-02 | Phase 2 | Pending |
-| BOOT-03 | Phase 2 | Pending |
-| BOOT-04 | Phase 2 | Pending |
-| BOOT-05 | Phase 2 | Pending |
-| BOOT-06 | Phase 2 | Pending |
-| BOOT-07 | Phase 2 | Pending |
-| BOOT-08 | Phase 2 | Pending |
+| BOOT-01 | Phase 2 | Complete |
+| BOOT-02 | Phase 2 | Complete |
+| BOOT-03 | Phase 2 | Complete |
+| BOOT-04 | Phase 2 | Complete |
+| BOOT-05 | Phase 2 | Complete |
+| BOOT-06 | Phase 2 | Complete |
+| BOOT-07 | Phase 2 | Complete |
+| BOOT-08 | Phase 2 | Complete |
 | SKIL-01 | Phase 2 | Pending |
 | SKIL-02 | Phase 2 | Pending |
 | SKIL-03 | Phase 2 | Pending |

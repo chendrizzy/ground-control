@@ -52,7 +52,7 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Device bootstrap: Zod schemas for manifests, mode-detect.sh (Solo/Pending/Collaborative), TDD
+- [x] 02-01-PLAN.md — Device bootstrap: Zod schemas for manifests, mode-detect.sh (Solo/Pending/Collaborative), TDD
 - [x] 02-02-PLAN.md — Team lead protocol.md behavior contract and team-lead.sh launcher script
 - [ ] 02-03-PLAN.md — Teammate prompts: developer.md, auditor.md, researcher.md role definitions
 - [ ] 02-04-PLAN.md — Supervisor integration: wire team lead + mode detection into supervisor.sh main loop
