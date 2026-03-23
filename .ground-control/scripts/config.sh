@@ -14,7 +14,7 @@
 
 # ── Constants ──
 
-GC_DIR=".ground-control"
+GC_DIR="${GC_DIR:-.ground-control}"
 SCRIPTS_DIR="$GC_DIR/scripts"
 LOGS_DIR="$GC_DIR/logs"
 STATE_FILE="$GC_DIR/human-state.json"
