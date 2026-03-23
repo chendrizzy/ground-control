@@ -68,13 +68,14 @@ Plans:
   3. Lock module is parameterized by platform — swapping the platform label produces identical behavior (symmetry guarantee verified by test)
   4. Auditor teammate on one platform reviews the other platform's recent changes and creates well-labeled GitHub Issues for problems found
   5. Auditor evaluates cross-platform design cohesion — consistent design principles and UX intent, with lenience for platform-native aesthetics (native chrome, system fonts, scrollbar styles)
-**Plans**: TBD
+**Plans**: 3 plans
 
 > **DOGFOODING CHECKPOINT**: After Phase 3, Ground Control can manage its own Phase 4–6 development. This is a natural human review gate before transitioning to self-managed build.
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — Lock module: Zod schemas (LockFileSchema, LockConfigSchema), lock.sh bash module, unit + integration tests
+- [ ] 03-02-PLAN.md — Audit tracking: audit-track.sh marker module, auditor.md cross-audit protocol + design cohesion evaluation
+- [ ] 03-03-PLAN.md — Integration: wire lock.sh + audit-track.sh into supervisor.sh, team-lead.sh, protocol.md, developer.md
 
 ### Phase 4: Knowledge Vault
 **Goal**: A self-optimizing knowledge system where the Researcher teammate captures patterns, manages lifecycle, and maintains vault health with optional Obsidian integration
@@ -140,7 +141,7 @@ Note: Phase 4 can start after Phase 2 completes (parallelize with Phase 3 if des
 |-------|----------------|--------|-----------|
 | 1. Supervisor & Human Detection | 4/4 | Complete   | 2026-03-22 |
 | 2. Team Lead & Agent Spawning | 5/5 | Complete   | 2026-03-23 |
-| 3. Lock Protocol & Cross-Audit | 0/2 | Not started | - |
+| 3. Lock Protocol & Cross-Audit | 0/3 | Not started | - |
 | 4. Knowledge Vault | 0/2 | Not started | - |
 | 5. Feedback, Validation & Issue Resolution | 0/4 | Not started | - |
 | 6. CLI & Packaging | 0/3 | Not started | - |
