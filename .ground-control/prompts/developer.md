@@ -40,6 +40,34 @@ Your file access is governed by platform isolation and operational mode:
 - Do NOT modify `.ground-control/devices/` manifests for other platforms
 - Do NOT modify `.knowledge/` entries (Researcher role only)
 
+## Shared Code Scope
+
+### File Ownership Rules
+
+In COLLABORATIVE mode (two or more devices active), files are categorized:
+
+**Platform-scoped (always safe to modify):**
+- `platform/{your_platform}/` -- your platform's directory
+- `.ground-control/devices/{your_platform}.json` -- your device manifest
+
+**Shared code (requires lock):**
+- Everything else: `src/`, `docs/`, `.ground-control/scripts/`, `.ground-control/prompts/`, config files, etc.
+
+### Lock Protocol
+
+Before modifying any shared file:
+
+1. Check if the shared code lock exists:
+   ```bash
+   cat .planning/shared-lock.json 2>/dev/null
+   ```
+
+2. If the lock file exists and `owner` matches your platform: you have the lock. Proceed.
+3. If the lock file exists and `owner` is a different platform: DO NOT modify shared files. Work only in your platform directory.
+4. If no lock file exists and you are in Solo mode: proceed freely (no lock needed).
+
+**CRITICAL:** Never modify shared files without the lock in Collaborative mode. The supervisor manages lock acquisition -- if you don't have the lock, restrict your work to platform-scoped files.
+
 ## Work Priority
 
 The team lead will tell you what to work on. It will be one of:

@@ -51,6 +51,37 @@ If no P0/P1 issues require attention: proceed to the next incomplete phase from 
 4. Audit requests
 5. Vault maintenance
 
+## Shared Code Lock Protocol
+
+When operating in COLLABORATIVE mode, shared code (anything outside `platform/{your_platform}/`) is protected by a lock protocol.
+
+### Before Modifying Shared Code
+
+Before dispatching the Developer teammate to modify any file outside `platform/{your_platform}/`:
+
+1. Check if a lock is needed (the file is shared, not platform-scoped)
+2. Acquire the lock:
+   ```bash
+   # The supervisor handles lock acquisition before your session starts.
+   # Check current lock status:
+   cat .planning/shared-lock.json 2>/dev/null || echo "No lock held"
+   ```
+3. If another device holds the lock: skip shared code modifications this session. Focus on platform-scoped work only.
+4. If no lock exists or we hold it: proceed with shared code modifications.
+
+### Lock Behavior Summary
+
+- **Solo mode:** Lock is disabled. Modify any file freely.
+- **Collaborative mode:** Lock is required for shared code. The supervisor acquires and releases locks around your session.
+- **Human override:** If a human is active (`.human-active` lock exists), human has absolute priority over the shared code lock.
+
+### Developer Teammate Instructions
+
+When spawning the Developer teammate in COLLABORATIVE mode, include in the prompt:
+- Which files are platform-scoped (free to modify) vs shared (lock-protected)
+- Whether the lock is currently held by us
+- If lock is not held: restrict Developer to `platform/{this_platform}/` directory only
+
 ## One Phase Per Session
 
 - Identify the next incomplete phase from ROADMAP.md
