@@ -136,6 +136,54 @@ export const VaultConfigSchema = z.object({
 export type VaultConfig = z.infer<typeof VaultConfigSchema>;
 
 /**
+ * Feedback configuration.
+ * Controls issue intake and autonomous triage behavior.
+ */
+export const FeedbackConfigSchema = z.object({
+  enabled: z.boolean().default(true),
+  github_repo: z.string().optional(),
+  auto_triage: z.boolean().default(true),
+  triage_timeout_seconds: z.number().min(10).default(60),
+});
+
+export type FeedbackConfig = z.infer<typeof FeedbackConfigSchema>;
+
+/**
+ * Validation configuration.
+ * Controls visual diff thresholds, UAT queue limits, and baseline storage.
+ */
+export const ValidationConfigSchema = z.object({
+  enabled: z.boolean().default(true),
+  visual_diff_threshold: z.number().min(0).max(1).default(0.02),
+  uat_queue_threshold: z.number().min(1).default(5),
+  baselines_dir: z.string().default('.ground-control/visual-baselines'),
+});
+
+export type ValidationConfig = z.infer<typeof ValidationConfigSchema>;
+
+/**
+ * UAT queue item schema.
+ * Each item represents something that needs human verification.
+ * Per D-18: items collected in .ground-control/uat-queue.json.
+ */
+export const UatItemSchema = z.object({
+  id: z.string().min(1),
+  description: z.string().min(1),
+  type: z.enum(["functional", "visual", "interaction", "integration"]),
+  source: z.string(),
+  platform: z.enum(["windows", "macos", "linux", "all"]),
+  created: z.string().datetime(),
+  status: z.enum(["pending", "passed", "failed"]).default("pending"),
+  failureReason: z.string().optional(),
+  issueNumber: z.number().optional(),
+});
+
+export type UatItem = z.infer<typeof UatItemSchema>;
+
+export const UatQueueSchema = z.array(UatItemSchema);
+export type UatQueue = z.infer<typeof UatQueueSchema>;
+
+/**
  * Top-level gc.config.json schema.
  * Maps config file sections to their respective schemas.
  *
@@ -152,6 +200,8 @@ export const GcConfigSchema = z
     lock: LockConfigSchema.default({}),
     audit: AuditConfigSchema.default({}),
     vault: VaultConfigSchema.default({}),
+    feedback: FeedbackConfigSchema.default({}),
+    validation: ValidationConfigSchema.default({}),
   })
   .default({});
 
